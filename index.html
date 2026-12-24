@@ -612,7 +612,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.10.10';
+const VERSION = 'v26.12.24.10.11';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -1514,7 +1514,7 @@ const nextBtn = () => `<button class="next" data-act="g-next">${GR.i + 1 < GR.qs
 const hearRow = () => `<span class="row hr"><button class="wh" data-act="g-slow">천천히 듣기</button>${noKo() ? '<button class="wh" data-act="g-see">낱말 보기</button>' : ''}</span>`;
 const cells = (id, k = -1) => { // 문장은 한 줄에 10칸. 마침표 같은 부호는 앞 글자와 한 칸에
   const u = id.length < 6 && !/[^가-힣]/.test(id) ? [...id] : id.match(/[“‘]|[가-힣][.?!,]?[”’]?| /g);
-  return `<div class="cells${u.length > 5 ? ' long' : ''}" style="--n:${Math.min(u.length, 10)}">${u.map((c, i) => `<b class="${i === k ? 'k' : ''}${c.length > 1 ? ' duo' : ''}">${c === ' ' ? '' : c}</b>`).join('')}</div>`; };
+  return `<div class="cells${u.length > 5 ? ' long' : ''}" style="--n:${Math.min(u.length, 10)}">${u.map((c, i) => `<b class="${i === k ? 'k' : ''}${c.length > 1 ? ' duo' : ''}${c.length > 2 ? ' tri' : ''}">${c === ' ' ? '' : c}</b>`).join('')}</div>`; };
 function gBody(q) {
   const w = WD[q.id], spk = `<button class="sp" data-act="g-hear" aria-label="다시 듣기">${ico(G_ICON.find)}</button>`;
   if (q.g === 'note') {
