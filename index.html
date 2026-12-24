@@ -349,7 +349,10 @@ body.res-on #app:not(.resbk) .award-strip b{flex:1;text-align:left}
 body.res-on #app:not(.resbk) .rpActions{position:sticky;bottom:calc(-8*var(--r));padding-bottom:4px;z-index:2;display:flex;flex-direction:row;gap:calc(10*var(--r));background:#fff}
 body.res-on #app:not(.resbk) .rpActions button{flex:1 1 0;width:auto;min-width:0;height:auto;min-height:calc(56*var(--r));margin:0 0 4px;padding:4px;border:2px solid #0002;border-radius:calc(16*var(--r));background:#fff;color:var(--D);box-shadow:0 3px 0 #0001;font-weight:800;font-size:calc(19*var(--r))}
 body.res-on #app:not(.resbk) .rpActions button:last-child{background:var(--A);border-color:var(--A);color:#fff;box-shadow:0 3px 0 var(--D)}
-body.res-on #app:not(.resbk) .rpBack{align-self:center;min-height:44px;padding:0 18px;border:0;background:none;box-shadow:none;color:var(--A);font-weight:800;font-size:calc(16.500*var(--r))}
+/* 돌아가기 버튼: 아래 한 줄을 다 쓰고, 낮은 화면에서는 옆에 나란히 */
+body.res-on #app:not(.resbk) .rpActions{flex-wrap:wrap;row-gap:calc(4*var(--r))}
+body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1 0 100%;order:3;min-height:max(46px,calc(50*var(--r)));border-color:var(--A);font-size:calc(18*var(--r));word-break:keep-all}
+@media(max-height:500px){body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1.3 1 0;order:0}}
 body.res-on #app:not(.resbk) .saybtn{position:absolute;right:calc(14*var(--r));top:calc(14*var(--r));width:calc(48*var(--r));height:calc(48*var(--r));z-index:1}
 @media(max-width:480px){body.res-on #app:not(.resbk) .resultPlus{padding:14px 14px 4px;border-radius:24px}body.res-on #app:not(.resbk) .nzwl{flex-wrap:nowrap;gap:6px;padding:0 10px;font-size:14px}body.res-on #app:not(.resbk) .rpActions button{font-size:17px}}
 @media(max-height:500px){body.res-on #app:not(.resbk) .rpHero{flex-direction:row;gap:18px}body.res-on #app:not(.resbk) .rpSpeech{text-align:left}body.res-on #app:not(.resbk) .rpScore{justify-content:flex-start}body.res-on #app:not(.resbk) .resultPlus{padding-block:10px 2px;gap:7px}}
@@ -612,7 +615,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.10.11';
+const VERSION = 'v26.12.24.13.36';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -1924,13 +1927,13 @@ function vReward() {
   if (g.k === 'gp') { notes.length = 0; notes.push(r.sc === 100 ? '참 잘했어요! 하나도 안 틀렸어요' : g.w ? '틀린 문장은 급수표에 노랗게 표시해 뒀어요' : '끝까지 잘 썼어요', ...(r.why ? [r.why] : [])); }
   const got = [...r.newFriends.map(f => `<div class="gotf"><div class="stamp big${f.gold ? ' gold' : ''}">${friendSVG(f.t, 76, f.r, f.gold)}</div><span>${f.gold ? '반짝 도장! ' : ''}새 한글 친구 <b>${esc(friendName(f.t, f.r))}</b>${josa(PIECE[f.t].name, '을')} 만났어요!<small>${f.done ? `한글 친구 ${PIECES.length}명을 다 모았어요! 다음은 ${esc(roundName(f.r + 1).trim())} 친구들이에요` : ''}</small></span></div>`),
     r.tierUp && `<p>새 칭호 <b>${r.tierUp}</b></p>`, r.friend && `<p>새 캐릭터 <b>${r.friend}</b></p>`].filter(Boolean);
+  const stB = '<button data-act="tab" data-v="stamps">도장판 보기</button>', bk = `<button class="rpBack" data-back data-act="r-out">‹ ${backName(g) + josa(backName(g), '으로')} 돌아가기</button>`;
   return `${header()}<div class="scroll"><div class="resultPlus"><button class="spk saybtn" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
     <div class="rpHero">${myAvatar(150)}<div class="rpSpeech"><h2>${callName(cur().name)}${g.k === 'gp' ? `${r.sc}점!` : solo && !r.note ? '모두 맞혔어!' : '끝까지 해냈어!'}</h2><p>${what}</p><div class="rpScore">${r.give ? `${range(3, i => STAR(28, i < r.give ? '#F5B700' : '#E8DCCB')).join('')}<b>별 ${r.give}개</b><span>한 판 완료!</span>` : '<b>오늘 별은 벌써 받았어!</b>'}</div></div></div>
     <div class="rpCoach"><div class="rpW${g.qs.some(q => WD[q.id].sen) ? ' long' : ''}">${g.qs.map(q => `<button class="${q.miss ? 'no' : ''}" data-act="r-hear" data-id="${esc(q.id)}">${pic(WD[q.id].p)}${esc(q.id)}</button>`).join('')}</div><div><b>${notes[0]}</b>${notes.slice(1).map(t => `<small>${t}</small>`).join('')}</div></div>
     <div class="nzwl"><b>다음 도장까지 ⭐ ${P.wallet} / ${rate}</b><span aria-hidden="true">${range(rate, i => `<i class="${i < P.wallet ? '' : 'no'}">${STAR(24)}</i>`).join('')}</span></div>
     ${got.length ? `<details class="nzgf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13l-2 9 4-2 3 3 3-3 4 2-2-9z" fill="#d98a1f"/><circle cx="12" cy="9" r="8" fill="#ffcd45"/><circle cx="12" cy="9" r="5.2" fill="#fff3c4"/></svg><span>${r.newFriends.length ? '새 도장을 받았어요' : '선물을 받았어요'}</span><b>보기 ›</b></summary>${got.join('')}</details>` : ''}${resultBadges(r.newBadges)}
-    <div class="rpActions"><button data-act="tab" data-v="stamps">도장판 보기</button><button data-act="again">${g.k === 're' && !P.retry.length ? '한글 놀이로' : g.k === 'gp' ? '다시 보기' : r.note ? '더 쓰기' : '한 판 더'}</button></div>
-    <button class="rpBack" data-back data-act="r-out">${backName(g)}</button></div></div>${tabs()}`;
+    <div class="rpActions">${g.k === 're' && !P.retry.length ? stB + bk : `${bk}${stB}<button data-act="again">${g.k === 'gp' ? '다시 보기' : r.note ? '더 쓰기' : '한 판 더'}</button>`}</div></div></div>${tabs()}`;
 }
 
 /* --- 사람 --- */
