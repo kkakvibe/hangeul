@@ -53,6 +53,8 @@
 
 단계: 2022 개정 교육과정 국어를 참고해 나눴어요. 낱말, 문장, 이야기책은 새로 썼어요.
 
-낱말 그림 초안: Noto Emoji, © Google (OFL 1.1)
+낱말 그림 초안: Noto Emoji, © Google (Apache 2.0, `licenses/apache-2.0.txt`)
+
+앱에서는 **부모님 → 설정 → 앱 정보 → 출처와 사용 조건**에서 볼 수 있어요.
 
 제작 KKAKVIBE
