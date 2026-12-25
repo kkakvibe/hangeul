@@ -690,7 +690,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.14.14';
+const VERSION = 'v26.12.25.16.25';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -1613,8 +1613,9 @@ function memMark(id, solo) {
 }
 const lvl = id => P.wd[id] || 0;
 // 덜 익힌 것부터, 처음 보는 것은 차례대로 조금씩
+let JUST = []; // 바로 앞 판의 문제. '한 판 더'에 같은 문제가 또 나오지 않게 뒤로 미뤄요
 function chooseIds(ids, n) {
-  return ids.map((id, i) => [id, (id in P.wd ? lvl(id) : .7 + 2.6 * i / ids.length) + Math.random() * .9]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
+  return ids.map((id, i) => [id, (id in P.wd ? lvl(id) : .7 + 2.6 * i / ids.length) + Math.random() * .9 + (JUST.some(q => q.id === id) ? 9 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
 }
 // 잘못 쓴 낱말. 소리 나는 대로 쓴 것을 먼저, 그다음 헷갈리는 받침·모음·첫소리
 function wrongs(id, n) {
@@ -1653,7 +1654,7 @@ function startRound(st, k) {
   else if (k === 'wn') { qs = wnDue().slice(0, ROUND).map(x => newQ('note', wnReg(x.t))); if (!qs.length) { toast('오늘 쓸 것은 다 썼어요. 내일 또 만나요!'); return; } st = 0; }
   else if (k === 'note') { const pool = STAGES[st].ids, first = P.retry.map(x => x.id).filter(id => pool.includes(id)).slice(0, 3); qs = mix(uniq([...first, ...chooseIds(pool, ROUND + 3)]).slice(0, ROUND)).map(id => newQ('note', id)); }
   else { const G_ = GAMES(st), kinds = k === 'mix' ? mix([...G_, ...G_, ...G_].slice(0, ROUND)) : null; qs = chooseIds(STAGES[st].ids, ROUND).map((id, i) => newQ(kinds ? kinds[i] : k, id)); }
-  GR = { st, k, qs, i: 0, at: Date.now() }; if (st) P.st = st; P.gk = k; saveP(); go('game'); askQ();
+  GR = { st, k, qs, i: 0, at: Date.now() }; JUST = qs; if (st) P.st = st; P.gk = k; saveP(); go('game'); askQ();
 }
 const qNow = () => GR.qs[GR.i];
 const told = new Set(); // 이번에 말로 알려 준 놀이
