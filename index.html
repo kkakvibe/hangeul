@@ -668,6 +668,12 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(max-width:699px),(orientation:portrait){.wp{.asq{overflow:auto}display:flex;flex-direction:column;gap:calc(9*var(--px))}.wpc{flex:1 1 0!important}.wps{flex:none;gap:calc(8*var(--px))}.wpl{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;padding:4px;min-height:0;flex:none}.wpl button{width:calc(46*var(--px));height:calc(46*var(--px));font-size:calc(27*var(--px))}.wps .wph{order:-1}.ask>.asl .asc{flex-wrap:nowrap;overflow-x:auto}.ask>.asl .asc button{flex:none}.wps .asn{padding:4px 12px!important}}
 @media(max-width:480px) and (max-height:700px){.wph .pic{display:none!important}.wph .sp{width:44px!important;height:44px!important}.wpb .wd,.wpb .next{min-height:42px;height:42px}.asq .asv{padding:8px!important}.asm{width:96px!important;height:96px!important;margin:16px!important}}
 @media(orientation:landscape) and (max-height:560px){.wp{gap:10px;grid-template-columns:auto minmax(0,1fr)}.wpc{aspect-ratio:1;height:100%}.wps{gap:5px;justify-content:space-evenly}.wpl{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;min-height:0;padding:3px}.wpl button{width:38px;height:38px;font-size:22px}.wpb .wd,.wpb .next{min-height:36px;height:36px;font-size:15px}.wph .pic{display:none!important}.wph .sp{width:36px!important;height:36px!important}.wps .asn,.wph{padding:2px 10px!important}.asn b.hw{font-size:22px}.asn span{font-size:17px}.ask>.asl{padding:4px 10px!important;gap:3px!important;flex-direction:row!important;align-items:center}.ask>.asl .asc{flex-wrap:nowrap;overflow-x:auto}.ask>.asl .asc button{flex:none;min-height:34px}.ask>.next{min-height:38px;height:38px}.ast{--w:min(70px,calc(82vw/var(--n)))}.ask>.asv{gap:14px;padding:6px!important;flex-direction:row;justify-content:safe center}}
+/* 읽고 쓰기 메뉴 */
+.hub{display:grid!important;grid-template-columns:1.25fr 1fr 1fr;gap:calc(14*var(--px))!important}.hub .pan{align-items:stretch;justify-content:flex-start;gap:calc(12*var(--px));padding:calc(16*var(--px))}.hub h2{margin:0;text-align:left;font-size:calc(25*var(--px));color:var(--acc)}.hbw,.hbr{flex:1;display:grid;gap:calc(12*var(--px));grid-auto-rows:1fr}.hbw{grid-template-columns:1fr}.hub button{display:flex;align-items:center;gap:calc(14*var(--px));padding:calc(10*var(--px)) calc(16*var(--px));border:2.5px solid #EDC9D9;border-radius:calc(20*var(--px));background:#FFFAFC;color:#3A1F2B;text-align:left;min-width:0}.hub .wide{background:#FBE7F0;border-color:var(--acc)}.hub .due{border-color:#E0A100;background:#FFF7DC}.hub .ic{flex:none;width:calc(58*var(--px));height:calc(58*var(--px));font-size:calc(27*var(--px));border-radius:calc(18*var(--px))}.hub strong{display:block;font-size:calc(24*var(--px));line-height:1.2;word-break:keep-all}.hub small{font-size:max(14px,calc(17*var(--px)));word-break:keep-all}
+.ten .mor.one{grid-template-columns:1fr!important}.ten .mor.one button{flex-direction:row!important;justify-content:center;text-align:left;gap:12px}
+@media(max-width:699px),(orientation:portrait){.hub{display:flex!important;flex-direction:column}.hub .pan{flex:2}.hub .pan+.pan{flex:1.15}.hbr,.hbw{grid-template-columns:1fr 1fr}.hub .wide{grid-column:1/-1}}
+@media(max-width:699px){.hub .pan{padding:10px 12px;gap:6px}.hub h2{font-size:19px}.hub{gap:8px!important}.hbw,.hbr{gap:7px}.hub button{padding:calc(8*var(--px)) calc(10*var(--px));gap:8px}.hub .ic{width:38px;height:38px;font-size:19px;border-radius:12px}.hub strong{font-size:calc(18.5*var(--px))}.hub small{font-size:13px}}
+@media(orientation:landscape) and (max-height:560px){.hub .pan{padding:6px 10px;gap:4px}.hub h2{font-size:17px}.hbw,.hbr{gap:6px}.hub button{padding:3px 10px;border-radius:12px}.hub .ic{width:30px;height:30px;font-size:16px;border-radius:10px}.hub strong{font-size:16px}.hub small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -675,7 +681,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.11.25';
+const VERSION = 'v26.12.25.11.29';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -1683,7 +1689,7 @@ let shAt = 0, LF = null; // shAt 0 앱 이야기책 · 1 내 책장, LF 적고 �
 const shTabs = () => `<div class="wtabs sht" role="group" aria-label="책장 고르기">${['앱 이야기책', '내 책장'].map((n, i) => `<button class="${shAt === i ? 'on' : ''}" data-act="sh-tab" data-i="${i}" aria-pressed="${shAt === i}">${n}</button>`).join('')}</div>`;
 function vLib() {
   const L = P.lib, n = L.length, goal = [1, 5, 10, 20, 30, 50, 100].find(x => x > n), prev = [0, 1, 5, 10, 20, 30, 50].filter(x => x <= n).pop(), fav = L.find(b => b.fav), last = fav || L[n - 1];
-  return `${header()}<div class="scroll en0"><div class="e g lib">${eTop('한글 놀이', 'tab', '책 읽기', shTabs(), 'data-v="pick"')}
+  return `${header()}<div class="scroll en0"><div class="e g lib">${eTop(WR, 'tab', '책 읽기', shTabs(), 'data-v="words"')}
     <div class="lbt"><div class="lbs">${L.map((b, i) => { const h = libHash(b.t); return `<button data-act="lib-open" data-i="${i}" style="--c:${SPINE[h % 8]};--h:${78 + h % 19}%" aria-label="${esc(b.t)}"><span>${esc(b.t)}</span></button>`; }).join('')}<button class="add" data-act="lib-new" aria-label="읽은 책 적기">＋</button></div>
     <div class="lbr"><div class="lbn"><small>지금까지 읽은 책</small><b>${n}권</b>${goal ? `<span class="lbb"><i style="width:${(n - prev) * 100 / (goal - prev)}%"></i></span><small>다음 배지까지 ${goal - n}권 남았어요</small>` : ''}</div>
       ${last ? `<button class="lbl" data-act="lib-open" data-i="${L.indexOf(last)}"><small>${fav ? '제일 좋아하는 책' : '가장 나중에 꽂은 책'}</small><b>${esc(last.t)}</b><span>${LIB_F[last.f] ? `<img src="img/face-${LIB_F[last.f][0]}.webp" alt="">${LIB_F[last.f][1]}` : ''}</span></button>` : '<div class="lbl"><b>첫 책을 꽂아 볼까요?</b><span>집에서 읽은 책, 도서관에서 읽은 책, 누가 읽어 준 책도 좋아요.</span></div>'}
@@ -1721,7 +1727,7 @@ function libOpen(i) {
 }
 function vShelf() {
   if (shAt) return vLib();
-  return `${header()}<div class="scroll en0"><div class="e g">${eTop('한글 놀이', 'tab', '책 읽기', shTabs(), 'data-v="pick"')}
+  return `${header()}<div class="scroll en0"><div class="e g">${eTop(WR, 'tab', '책 읽기', shTabs(), 'data-v="words"')}
     <div class="shf">${BOOKS.map((b, i) => `<button data-act="read" data-i="${i}" aria-label="${b[0]}, ${b[3]}단계${P.bk[i] ? ', 다 읽음' : ''}"><span class="cvr bg-${b[2]}">${pic(b[1])}</span><b class="en">${b[0]}</b><small>${b[3]}단계 · ${STAGES[b[3]].name}</small>${P.bk[i] ? '<i class="rdd">다 읽음</i>' : ''}</button>`).join('')}</div></div></div>${tabs()}`;
 }
 function vBook() {
@@ -1819,7 +1825,7 @@ function vAsk() {
   const on = !!arec, talk = G.mic ? `<b class="ask2">${on ? '듣고 있어요. 말해 봐요!' : '쓰고 싶은 말을 말해 봐요!'}</b><button class="asm${on ? ' on' : ''}" data-act="as-mic" aria-label="${on ? '그만 듣기' : '말하기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><small>${on ? '다 말했으면 기다려요' : '누르고 말하면 글자로 보여 줘요'}</small>`
     : `<b class="ask2">쓰고 싶은 말을 적어 봐요!</b><span class="ash">부모님께: 설정에서 ‘말로 물어보기’를 켜면 아이가 말로 물어볼 수 있어요.</span><button class="wd" data-act="as-set">부모님 설정 열기</button>`;
   const form = `<div class="pan l asf"><small>${G.mic ? '말하기 어려우면 적어요' : '여기에 적어요'}</small><div><input id="asT" maxlength="${ASK_MAX}" autocomplete="off" value="${esc(AS.x)}" placeholder="예: 공룡 박물관" aria-label="쓰고 싶은 말"><button class="wd" data-act="as-type">보기</button></div></div>`;
-  return page('한글 놀이', 'tab', '어떻게 써요?', `<b class="exn">물어본 말 ${P.ask.length}개</b>`, `<div class="asq${G.mic ? '' : ' off'}"><div class="pan asv">${talk}</div><div class="rgt">${form}<div class="pan l asl"><small>${P.ask.length ? '내가 물어본 말 (누르면 다시 써요)' : '물어본 말이 여기에 모여요'}</small><div class="asc hw">${P.ask.map(a => `<button data-act="as-old" data-t="${esc(a.t)}">${esc(a.t)}</button>`).join('')}</div></div></div></div>`, 'data-v="pick"');
+  return page(WR, 'tab', '어떻게 써요?', `<b class="exn">물어본 말 ${P.ask.length}개</b>`, `<div class="asq${G.mic ? '' : ' off'}"><div class="pan asv">${talk}</div><div class="rgt">${form}<div class="pan l asl"><small>${P.ask.length ? '내가 물어본 말 (누르면 다시 써요)' : '물어본 말이 여기에 모여요'}</small><div class="asc hw">${P.ask.map(a => `<button data-act="as-old" data-t="${esc(a.t)}">${esc(a.t)}</button>`).join('')}</div></div></div></div>`, 'data-v="words"');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'asT' && !e.isComposing) askWrite(e.target.value); });
 function askDone() {
@@ -1833,7 +1839,7 @@ function askDone() {
 function vPick() {
   const n = P.st, S = STAGES[n], id = chooseIds(S.ids.filter(x => WD[x].p), 1)[0], hw = [S.ex, id][+(id.length < 5)], re = P.retry.length;
   return `${header()}<div class="scroll en0"><div class="e a"><button class="today" data-act="play" data-k="mix"><small>이어서 하기 · ${n}단계</small>${pic(WD[id].p, 'bigp')}<b class="hw">${hw}</b><span class="go">${PLAYI} 시작</span></button>
-    <div class="stg ten">${range(NST, i => { const s = STAGES[i + 1]; return `<button class="sc${i + 1 === n ? ' on' : ''}" data-act="stage" data-n="${i + 1}"><em>${i + 1}</em><b class="hw">${s.ex}</b><strong>${s.name}</strong><small>${s.when} · ${learned(s.ids)} / ${s.ids.length}</small>${s3(stStars(i + 1))}</button>`; }).join('')}<div class="mor"><button class="ask5" data-act="ask"><i class="ic">${ico(G_ICON.ask)}</i><span><strong>어떻게 써요?</strong><small>${P.ask.length ? `물어본 말 ${P.ask.length}개` : '궁금한 말 쓰기'}</small></span></button><button data-act="shelf"><i class="ic">${ico(G_ICON.book)}</i><span><strong>책 읽기</strong><small>${P.lib.length ? `내 책장 ${P.lib.length}권` : '이야기책, 내 책장'}</small></span></button><button data-act="nbk" data-i="${wnDue().length ? 3 : 0}"><i class="ic">${ico(G_ICON.note)}</i><span><strong>받아쓰기</strong><small>${wnDue().length ? `다시 쓸 것 ${wnDue().length}개` : '듣고 써요'}</small></span></button><button data-act="nbk" data-i="1"><i class="ic">${ico(G_ICON.gp)}</i><span><strong>급수표</strong><small>${gpDone()} / ${SHEETS.length}급</small></span></button><button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`;
+    <div class="stg ten">${range(NST, i => { const s = STAGES[i + 1]; return `<button class="sc${i + 1 === n ? ' on' : ''}" data-act="stage" data-n="${i + 1}"><em>${i + 1}</em><b class="hw">${s.ex}</b><strong>${s.name}</strong><small>${s.when} · ${learned(s.ids)} / ${s.ids.length}</small>${s3(stStars(i + 1))}</button>`; }).join('')}<div class="mor one"><button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`;
 }
 const chips = ids => ids.map(id => `<button class="m${lvl(id)}${WD[id].sen ? ' st' : ''}" data-act="card" data-id="${esc(id)}">${esc(id)}</button>`).join('');
 function vStage() {
@@ -1845,8 +1851,17 @@ function vStage() {
     ${(n === 4 ? RULES.map((r, i) => [r[0], S.ids.filter(id => WD[id].r === i)]) : [['', S.ids]]).map(([t, l]) => `${t ? `<b class="rn">${t}</b>` : ''}<div class="chips" aria-label="${t || S.name} 낱말">${chips(l)}</div>`).join('')}</div></div>${tabs()}`;
 }
 /* --- 공책: 진짜 연필과 공책으로 쓰고 스스로 맞춰 봐요 --- */
-let nbAt = 0; // 0 낱말과 문장, 1 급수표, 2 우리 반 급수표, 3 틀린 것 모음
-const nbTop = () => `<div class="tp"><h2>받아쓰기</h2><small class="nst">쓴 것 ${P.cnt.note}개 · 쓴 날 ${P.cnt.noteD}일</small></div><div class="wtabs nbt" role="group" aria-label="공책 고르기">${[[0, '단계별'], [3, '틀린 것'], [1, '급수표'], [2, '우리 반 급수표']].map(([i, n]) => `<button class="${nbAt === i ? 'on' : ''}" data-act="nbk" data-i="${i}" aria-pressed="${nbAt === i}">${n}</button>`).join('')}</div>`;
+let nbAt = -1; // -1 메뉴, 0 낱말과 문장, 1 급수표, 2 우리 반 급수표, 3 틀린 것 모음
+const WR = '읽고 쓰기'; // 아래 메뉴의 이름
+const nbTop = () => eTop(WR, 'nbk', ['단계별 받아쓰기', '기본 급수표', '우리 반 급수표', '틀린 것 다시 쓰기'][nbAt], `<small class="nst">쓴 것 ${P.cnt.note}개 · 쓴 날 ${P.cnt.noteD}일</small>`, 'data-i="-1"');
+// 메뉴: 쓰기, 급수표, 읽기로 나눠요
+function vHub() {
+  const due = wnDue().length, it = (act, d, ic, n, t, c = '') => `<button class="${c}" data-act="${act}" ${d}><i class="ic">${ico(G_ICON[ic])}</i><span><strong>${n}</strong><small>${t}</small></span></button>`;
+  return `${header()}<div class="scroll en0"><div class="e g hub"><section class="pan"><h2>쓰기</h2><div class="hbw">${it('ask', '', 'ask', '어떻게 써요?', P.ask.length ? `물어본 말 ${P.ask.length}개` : '궁금한 말을 묻고 따라 써요', 'wide')}
+    ${it('nbk', 'data-i="0"', 'note', '단계별 받아쓰기', `지금 ${P.st}단계`)}${it('nbk', 'data-i="3"', 're', '틀린 것 다시 쓰기', due ? `오늘 쓸 것 ${due}개` : P.wn.length ? `모은 것 ${P.wn.length}개` : '틀리면 여기 모여요', due ? 'due' : '')}</div></section>
+    <section class="pan"><h2>급수표</h2><div class="hbr">${it('nbk', 'data-i="1"', 'gp', '기본 급수표', `${gpDone()} / ${SHEETS.length}급`)}${it('nbk', 'data-i="2"', 'gp', '우리 반 급수표', P.my.length ? `${P.my.length}개` : '학교 급수표를 적어요')}</div></section>
+    <section class="pan"><h2>읽기</h2><div class="hbr">${it('hub-sh', 'data-i="0"', 'book', '이야기책', `${readBooks()} / ${BOOKS.length}권`)}${it('hub-sh', 'data-i="1"', 'book', '내 책장', P.lib.length ? `${P.lib.length}권 읽었어요` : '읽은 책을 꽂아요')}</div></section></div></div>${tabs()}`;
+}
 /* 급수표: 학교 받아쓰기처럼 미리 보고 연습한 다음, 열 문장을 듣고 공책에 쓰고, 마지막에 한꺼번에 맞춰 봐요 */
 const sheet = k => k[0] === 'm' ? P.my.find(x => x.id === k) : SHEETS[+k.slice(1)] && { id: k, n: SHEETS[+k.slice(1)][0], t: SHEETS[+k.slice(1)][1], s: SHEETS[+k.slice(1)][2] };
 const gpBest = k => P.gp[k]?.b ?? -1, gpDone = (p = P) => SHEETS.filter((_, i) => (p.gp['g' + i]?.b ?? -1) >= 80).length;
@@ -1888,6 +1903,7 @@ function myBox(old) {
   o.querySelector('#my-t').focus();
 }
 function vWords() {
+  if (nbAt < 0) return vHub();
   if (nbAt === 3) return vWrong(); if (nbAt) return vSheets();
   const due = wnDue().length, done = daily().done.includes('note' + P.st);
   return `${header()}<div class="scroll en0"><div class="e s">${nbTop()}
@@ -1933,6 +1949,7 @@ function openCard(ids, id) {
   draw(); sayId(ids[i]); P.cnt.card++; saveP();
 }
 const GACT = {
+  'hub-sh': d => { shAt = +d.i; GACT.shelf(); },
   'wp-at': d => { const D = padNow(); if (!D || +d.i < 0) return; D.at = +d.i; SFX.tap(); padDraw(); }, 'wp-undo': () => { const D = padNow(), i = D ? D.k.findLastIndex(k => k[0] === D.at) : -1; if (i < 0) return; D.k.splice(i, 1); SFX.tap(); padDraw(); },
   'wp-clear': () => { const D = padNow(); if (!D) return; D.k = D.k.filter(k => k[0] !== D.at); SFX.tap(); padDraw(); }, pen: d => { P.pen = d.v; saveP(); SFX.tap(); render(); },
   ask: () => { SFX.tap(); AS = { s: 'ask', t: '', l: [], x: '', k: [] }; go('ask'); }, 'as-re': () => GACT.ask(), 'as-mic': () => askListen(), 'as-type': () => askWrite(document.getElementById('asT').value), 'as-old': d => askWrite(d.t), 'as-go': () => askWrite(AS.t),
@@ -2327,9 +2344,9 @@ function growTitle() {
 }
 function fitHeader() { growTitle(); }
 function tabs() {
-  const now = view === 'badges' ? 'stamps' : ['stage', 'shelf', 'ask', 'libnew', 'book'].includes(view) ? 'pick' : view === 'sheet' ? 'words' : view === 'game' || view === 'reward' ? ((view === 'game' ? GR : lastReward.g).k.match(/note|gp|wn/) ? 'words' : 'pick') : view;
-  const dot = { stamps: P.album.unread.length > 0 };
-  return `<nav class="stab" aria-label="메뉴">${[['pick', '한글 놀이'], ['words', '공책'], ['stamps', '도감'], ['parent', '부모님'], ['off', '끄기']].map(([k, n]) =>
+  const now = view === 'badges' ? 'stamps' : view === 'stage' ? 'pick' : ['sheet', 'shelf', 'ask', 'libnew', 'book'].includes(view) ? 'words' : view === 'game' || view === 'reward' ? ((view === 'game' ? GR : lastReward.g).k.match(/note|gp|wn|book/) ? 'words' : 'pick') : view;
+  const dot = { words: wnDue().length > 0, stamps: P.album.unread.length > 0 };
+  return `<nav class="stab" aria-label="메뉴">${[['pick', '한글 놀이'], ['words', WR], ['stamps', '도감'], ['parent', '부모님'], ['off', '끄기']].map(([k, n]) =>
     `<button class="${k === 'off' ? 'off' : now === k ? 'on' : ''}" data-act="${k === 'off' ? 'off-ask' : 'tab'}" data-v="${k}" ${now === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${NAV_ART[k]}"/></svg>${n}${dot[k] && now !== k ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
 }
 // 실제 화면 크기에 맞춘 단위. 화면을 키운 만큼(z) 나눠서, 음악 앱과 같은 크기로 보이게 함
@@ -2655,7 +2672,7 @@ app.addEventListener('click', e => {
   const act = el.dataset.act, d = el.dataset;
   if (el.classList.contains('dim') && e.target !== el) return;
   const A = {
-    tab: () => { bookTab = 0; bookPage = -1; go(d.v); },
+    tab: () => { nbAt = -1; bookTab = 0; bookPage = -1; go(d.v); },
     me: () => openWardrobe(),
     book: () => { bookTab = +d.i; bookPage = -1; go('stamps'); },
     'book-page': () => { bookPage = +d.v; render(); },
