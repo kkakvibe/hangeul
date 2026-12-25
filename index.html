@@ -670,7 +670,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(orientation:landscape) and (max-height:560px){.wp{gap:10px;grid-template-columns:auto minmax(0,1fr)}.wpc{aspect-ratio:1;height:100%}.wps{gap:5px;justify-content:space-evenly}.wpl{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;min-height:0;padding:3px}.wpl button{width:38px;height:38px;font-size:22px}.wpb .wd,.wpb .next{min-height:36px;height:36px;font-size:15px}.wph .pic{display:none!important}.wph .sp{width:36px!important;height:36px!important}.wps .asn,.wph{padding:2px 10px!important}.asn b.hw{font-size:22px}.asn span{font-size:17px}.ask>.asl{padding:4px 10px!important;gap:3px!important;flex-direction:row!important;align-items:center}.ask>.asl .asc{flex-wrap:nowrap;overflow-x:auto}.ask>.asl .asc button{flex:none;min-height:34px}.ask>.next{min-height:38px;height:38px}.ast{--w:min(70px,calc(82vw/var(--n)))}.ask>.asv{gap:14px;padding:6px!important;flex-direction:row;justify-content:safe center}}
 /* 읽고 쓰기 메뉴 */
 .hub{display:grid!important;grid-template-columns:1.25fr 1fr 1fr;gap:calc(14*var(--px))!important}.hub .pan{align-items:stretch;justify-content:flex-start;gap:calc(12*var(--px));padding:calc(16*var(--px))}.hub h2{margin:0;text-align:left;font-size:calc(25*var(--px));color:var(--acc)}.hbw,.hbr{flex:1;display:grid;gap:calc(12*var(--px));grid-auto-rows:1fr}.hbw{grid-template-columns:1fr}.hub button{display:flex;align-items:center;gap:calc(14*var(--px));padding:calc(10*var(--px)) calc(16*var(--px));border:2.5px solid #EDC9D9;border-radius:calc(20*var(--px));background:#FFFAFC;color:#3A1F2B;text-align:left;min-width:0}.hub .wide{background:#FBE7F0;border-color:var(--acc)}.hub .due{border-color:#E0A100;background:#FFF7DC}.hub .ic{flex:none;width:calc(58*var(--px));height:calc(58*var(--px));font-size:calc(27*var(--px));border-radius:calc(18*var(--px))}.hub strong{display:block;font-size:calc(24*var(--px));line-height:1.2;word-break:keep-all}.hub small{font-size:max(14px,calc(17*var(--px)));word-break:keep-all}
-.ten .mor.one{grid-template-columns:1fr!important}.ten .mor.one button{flex-direction:row!important;justify-content:center;text-align:left;gap:12px}
+.ten .mor.one{grid-template-columns:1fr 1fr!important}@media (orientation:portrait){.ten .mor.one .sc{position:relative;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}}@media (orientation:landscape){.ten .mor.one .sc{position:relative;padding:4px 10px 4px calc(46*var(--px));flex-wrap:wrap;min-height:calc(56*var(--px));display:flex;align-items:center}.ten .mor.one .sc .hw{font-size:calc(26*var(--px))}}.ten .mor.one button{flex-direction:row!important;justify-content:center;text-align:left;gap:12px}
 @media(max-width:699px),(orientation:portrait){.hub{display:flex!important;flex-direction:column}.hub .pan{flex:2}.hub .pan+.pan{flex:1.15}.hbr,.hbw{grid-template-columns:1fr 1fr}.hub .wide{grid-column:1/-1}}
 @media(max-width:699px){.hub .pan{padding:10px 12px;gap:6px}.hub h2{font-size:19px}.hub{gap:8px!important}.hbw,.hbr{gap:7px}.hub button{padding:calc(8*var(--px)) calc(10*var(--px));gap:8px}.hub .ic{width:38px;height:38px;font-size:19px;border-radius:12px}.hub strong{font-size:calc(18.5*var(--px))}.hub small{font-size:13px}}
 @media(orientation:landscape) and (max-height:560px){.hub .pan{padding:6px 10px;gap:4px}.hub h2{font-size:17px}.hbw,.hbr{gap:6px}.hub button{padding:3px 10px;border-radius:12px}.hub .ic{width:30px;height:30px;font-size:16px;border-radius:10px}.hub strong{font-size:16px}.hub small{font-size:12px}}
@@ -681,7 +681,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.11.29';
+const VERSION = 'v26.12.25.11.34';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -741,7 +741,7 @@ const reduced = () => G.lessMotion || matchMedia('(prefers-reduced-motion: reduc
 const newCnt = () => ({ days: 0, run: 0, best: 0, r: 0, pf: 0, k: {}, st: {}, re: 0, clean: 0, card: 0, note: 0, noteD: 0, gp: 0, gp100: 0, wnD: 0, bk: 0, ask: 0 });
 const newProfileData = () => ({ album: { unread: [], wear: '', outfit: 0, met: [], gear: 0 }, cnt: newCnt(), wd: {}, retry: [], er: {}, gp: {}, my: [], wn: [], bk: {}, lib: [], ask: [], st: 1, gk: '', book: { round: 0, got: [] }, badges: {}, solvedTotal: 0, soloTotal: 0, log: {},
   tlOn: true, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', rate: 20, daily: { d: '', stars: 0, done: [] } });
-const loadP = id => { const d = store.get('p.' + id, {}), n = newProfileData(), p = Object.assign(n, d); p.cnt = Object.assign(newCnt(), d.cnt); p.album = Object.assign(newProfileData().album, d.album); if (!d.wn) p.wn = p.retry.map(x => ({ t: x.id, c: 0, due: 0 })); p.lib = (Array.isArray(p.lib) ? p.lib : []).filter(b => b && typeof b.t === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(b.d)); p.ask = (Array.isArray(p.ask) ? p.ask : []).filter(a => a && typeof a.t === 'string' && a.t); return p; };
+const loadP = id => { const d = store.get('p.' + id, {}), n = newProfileData(), p = Object.assign(n, d); p.cnt = Object.assign(newCnt(), d.cnt); p.album = Object.assign(newProfileData().album, d.album); if (!d.wn) p.wn = p.retry.map(x => ({ t: x.id, c: 0, due: 0 })); { const a = '부딪혔어요', b = '부딪쳤어요'; if (p.wd[a]) { p.wd[b] = Math.max(p.wd[a], p.wd[b] || 0); delete p.wd[a]; } p.retry.forEach(x => { if (x.id === a) x.id = b; }); p.wn.forEach(x => { if (x.t === a) x.t = b; }); } p.lib = (Array.isArray(p.lib) ? p.lib : []).filter(b => b && typeof b.t === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(b.d)); p.ask = (Array.isArray(p.ask) ? p.ask : []).filter(a => a && typeof a.t === 'string' && a.t); return p; };
 let P = null; // 아래 준비가 다 끝나면(start) 읽음
 const saveP = () => R.current && P && store.set('p.' + R.current, P);
 const saveR = () => store.set('root', R);
@@ -1082,12 +1082,32 @@ const RULES = [
 줄넘기/줄럼끼||{}를 해요
 물놀이/물로리|swim|{}를 해요
 실내화/실래화||{}를 신어요
-편리하다/펼리하다||기차가 {}`],
+편리하다/펼리하다||기차가 {}
+신라/실라||{}는 옛날 나라예요
+한글날/한글랄||{}은 10월 9일이에요
+별나라/별라라||{}로 떠나요
+달님/달림|moon|{}이 웃어요
+연락/열락||할머니께 {}해요
+칼날/칼랄||{}이 날카로워요
+원래/월래||{} 자리에 놓아요
+전래/절래||{} 동화를 읽어요
+관람/괄람||영화를 {}해요
+산신령/산실령||{}이 나타났어요`],
   ['ㅈ, ㅊ 소리', 'ㄷ이나 ㅌ이 ‘이’를 만나', `같이/가치||친구와 {} 놀아요
 해돋이/해도지||{}를 봐요
 굳이/구지||{} 안 가도 돼요
 붙이다/부치다||우표를 {}
-닫히다/다치다||문이 {}`]];
+닫히다/다치다||문이 {}
+맏이/마지||우리 집 {}는 나예요
+끝이/끄치||줄 {} 안 보여요
+햇볕이/핻뼈치|sun|{} 따뜻해요
+미닫이/미다지||{}를 열어요
+턱받이/턱빠지||아기가 {}를 해요
+갇히다/가치다||새가 새장에 {}
+걷히다/거치다||안개가 {}
+묻히다/무치다||옷에 흙을 {}
+쇠붙이/쇠부치||{}가 자석에 붙어요
+샅샅이/삳싸치||방을 {} 찾아요`]];
 // 5·7단계: 낱말/소리|그림|문장|덧붙임. 5는 두 받침이 드러나는 말/소리, 7은 본디 말
 const S5 = `밖/박||창문 {}을 봐요|밖에/바께
 있다/읻따||동생이 방에 {}|있어요/이써요
@@ -1103,7 +1123,7 @@ const S5 = `밖/박||창문 {}을 봐요|밖에/바께
 읽다/익따|read|책을 {}|읽어요/일거요
 값/갑||{}이 비싸요|값이/갑씨
 묶다/묵따||끈을 {}|묶어요/무꺼요
-왔다/왇따||할머니가 {}|왔어요/와써요
+왔다/왇따||친구가 {}|왔어요/와써요
 여덟/여덜|eight|나는 {} 살이에요|
 넓다/널따||운동장이 {}|넓어요/널버요
 짧다/짤따|short|연필이 {}|짧아요/짤바요
@@ -1126,7 +1146,7 @@ const S5 = `밖/박||창문 {}을 봐요|밖에/바께
 늙다/늑따||나무가 {}|늙은/늘근
 옳다/올타||네 말이 {}|
 얹다/언따||떡 위에 콩을 {}|얹어요/언저요
-젊다/점따||할아버지는 아직 {}|젊은/절믄
+젊다/점따||삼촌은 아직 {}|젊은/절믄
 뚫다/뚤타||구멍을 {}|
 붉다/북따||노을이 {}|붉은/불근`;
 const S7 = `넓어요/널버요|sea|바다가 {}|넓다
@@ -1247,7 +1267,7 @@ const S10 = `안||오늘은 {} 추워요|않|‘아니’를 줄인 말이에요
 곱빼기||짜장면 {}를 시켰어요|곱배기>곱빽이|‘빼’로 써요
 통째로||{} 삼켰어요|통채로|‘째’로 써요
 얘기|talk|재미있는 {}를 해요|예기>애기|‘이야기’를 줄인 말이에요
-봬요||내일 {}|뵈요>봐요|‘뵈어요’를 줄인 말이에요
+봬요||내일 {}|뵈요>뵤요|‘뵈어요’를 줄인 말이에요
 웃어른||{}께 인사해요|윗어른|‘웃어른’으로 써요
 바람||내 {}은 키가 크는 거예요|바램|‘바라다’에서 온 말이에요
 나았어요||감기가 {}|낳았어요|병이 없어진 거예요
@@ -1257,8 +1277,47 @@ const S10 = `안||오늘은 {} 추워요|않|‘아니’를 줄인 말이에요
 휴게소||{}에 들러요|휴개소>휴계소|‘게’로 써요
 가려고||집에 {} 해요|갈려고|‘가다’에서 온 말이에요
 일찍||{} 일어났어요|일찌기>일찎|받침 ㄱ으로 써요
-부딪혔어요||문에 머리를 {}|부딛혔어요>부딪쳤어요|받침 ㅈ으로 써요`;
+부딪쳤어요||문에 머리를 {}|부딛쳤어요>부딧쳤어요|받침 ㅈ으로 써요`;
 // 6·8단계: 문장|그림|바른 어절>틀린 어절
+// 11단계: 소리가 비슷한 모음. 낱말|그림|문장|틀린 것|도움말
+const S11 = `세수||{}를 해요|새수|‘세’는 ‘ㅔ’로 써요
+어제||{} 비가 왔어요|어재|‘제’는 ‘ㅔ’로 써요
+그네||{}를 타요|그내|‘네’는 ‘ㅔ’로 써요
+제비||{}가 날아와요|재비|‘제’는 ‘ㅔ’로 써요
+매미||{}가 울어요|메미|‘매’는 ‘ㅐ’로 써요
+메뚜기||{}가 뛰어요|매뚜기|‘메’는 ‘ㅔ’로 써요
+번개||{}가 번쩍해요|번게|‘개’는 ‘ㅐ’로 써요
+날개||{}를 펴요|날게|‘개’는 ‘ㅐ’로 써요
+조개||{}를 주워요|조게|‘개’는 ‘ㅐ’로 써요
+집게||{}로 집어요|집개|‘게’는 ‘ㅔ’로 써요
+무게||{}를 재요|무개|‘게’는 ‘ㅔ’로 써요
+어깨||{}가 아파요|어께|‘깨’는 ‘ㅐ’로 써요
+채소|salad|{}를 먹어요|체소|‘채’는 ‘ㅐ’로 써요
+체조||아침에 {}를 해요|채조|‘체’는 ‘ㅔ’로 써요
+냄새||{}가 나요|넴새>냄세|‘냄’은 ‘ㅐ’로 써요
+배우다||한글을 {}|베우다|‘배’는 ‘ㅐ’로 써요
+세상||온 {}이 하얘요|새상|‘세’는 ‘ㅔ’로 써요
+케이크|cake|생일 {}를 먹어요|캐이크|‘케’는 ‘ㅔ’로 써요
+스웨터||{}를 입어요|스외터>스왜터|‘웨’는 ‘ㅞ’로 써요
+시계|clock|{}를 봐요|시게|‘계’는 ‘ㅖ’로 써요
+차례||{}를 지켜요|차레|‘례’는 ‘ㅖ’로 써요
+계단||{}을 올라가요|게단|‘계’는 ‘ㅖ’로 써요
+세계||{} 지도를 봐요|세게>새계|‘계’는 ‘ㅖ’로 써요
+옛날||{} 이야기를 들어요|엣날|‘옛’은 ‘ㅖ’로 써요
+예쁘다||꽃이 {}|에쁘다|‘예’는 ‘ㅖ’로 써요
+지혜||{}를 모아요|지헤|‘혜’는 ‘ㅖ’로 써요
+모래||{}로 성을 쌓아요|모레|바닷가에 있는 것이에요
+모레||내일의 다음 날은 {}예요|모래|‘내일모레’의 ‘모레’예요
+왜||{} 웃어요?|외>웨|까닭을 묻는 말이에요
+외투|coat|{}를 입어요|왜투>웨투|‘외’는 ‘ㅚ’로 써요
+회사||버스를 타고 {}에 가요|홰사>훼사|‘회’는 ‘ㅚ’로 써요
+열쇠||{}로 문을 열어요|열쇄>열쉐|‘쇠’는 ‘ㅚ’로 써요
+참외||{}가 달아요|참왜>참웨|‘외’는 ‘ㅚ’로 써요
+꿰매다||구멍 난 양말을 {}|꾀매다>꿰메다|‘꿰’는 ‘ㅞ’로 써요
+무늬||{}가 예뻐요|무니|‘늬’는 ‘ㅢ’로 써요
+희다||눈처럼 {}|히다|‘희’는 ‘ㅢ’로 써요
+흰색||{} 종이에 그려요|힌색|‘흰’은 ‘ㅢ’로 써요
+의사||{}가 되고 싶어요|으사>이사|‘의’는 ‘ㅢ’로 써요`;
 const S6 = `꽃이 피었어요.|flower|꽃이>꼬치
 나는 밥을 먹어요.|rice|밥을>바블
 동생이 울어요.|cry|울어요.>우러요.
@@ -1347,7 +1406,7 @@ const SHEETS = [  ['10급', '받침 없는 말', `나무가 자라요.
 나비가 나와요.
 비가 와요.
 머리가 아파요.
-기차를 타요.
+기차가 와요.
 아빠와 가요.
 우유가 고소해요.`.split('\n')],
   ['9급', '쉬운 받침', `공을 차요.
@@ -1448,13 +1507,14 @@ const STAGES = [null,
   { ex: '나무', name: '받침 없는 낱말', when: '예비 초등', ids: words(S1, 1) },
   { ex: '공', name: '받침 있는 낱말', when: '예비 초등', ids: words(S2, 2) },
   { ex: '꽃', name: '여러 받침', when: '1학년 1학기', ids: words(S3, 3) },
-  { ex: '국물', name: '소리와 글자가 달라요', when: '1학년 1학기', ids: [] },
+  { ex: '국물', name: '소리와 글자가 달라요', when: '1학년 2학기', ids: [] },
   { ex: '닭', name: '쌍받침과 겹받침', when: '1학년 2학기', ids: words(S5, 5) },
   { ex: '문장', name: '짧은 문장', when: '1학년 2학기', ids: sents(S6, 6) },
   { ex: '넓어', name: '겹받침 더 하기', when: '2학년 1학기', ids: words(S7, 7) },
   { ex: '! ?', name: '문장 부호', when: '2학년 1학기', ids: sents(S8, 8) },
   { ex: '빗·빚', name: '소리가 비슷한 말', when: '2학년 2학기', ids: alts(S9, 9) },
-  { ex: '돼·되', name: '자주 틀리는 말', when: '2학년 2학기', ids: alts(S10, 10) }];
+  { ex: '돼·되', name: '자주 틀리는 말', when: '2학년 2학기', ids: alts(S10, 10) },
+  { ex: 'ㅐ·ㅔ', name: '소리가 비슷한 모음', when: '1학년 2학기', ids: alts(S11, 11) }];
 // 단계마다 할 수 있는 놀이
 const GAMES = st => st === 6 ? ['order', 'space', 'pick'] : st === 8 ? ['mark', 'order', 'pick'] : st > 8 ? ['pick', 'make'] : ['make', 'fill', 'pick'];
 const unitOf = st => WD[STAGES[st].ids[0]].sen ? '문장' : '낱말';
@@ -1665,7 +1725,7 @@ const BOOKS = [
   ["나무야, 나무야","tree","day",1,[["비가 와요. 나무가 자라요.","day",[["tree",50,12,62],["rain",22,60,26,"float"],["rain",80,60,26,"float"]]],["새가 나무로 와요.","day",[["tree",64,12,70],["bird",26,46,30,"float"]]],["나비도 나무로 와요.","day",[["tree",64,12,70],["bird",70,52,22],["butterfly",26,44,28,"float"]]],["토끼가 나무 아래로 와요.","day",[["tree",66,12,72],["rabbit",28,10,32,"run"]]],["모두 모두 노래해요.","day",[["bird",18,14,32,"hop"],["rabbit",50,10,40,"hop"],["butterfly",82,40,28,"float"]]],["해가 지고, 모두 자요.","night",[["tree",50,12,66],["moon",84,64,24],["rabbit",22,10,26,"puff"]]]],["나무로 가장 먼저 온 친구는 누구였나요?","bird",["rabbit","turtle"]],["나비도 나무로 와요.","나비도 나무로 와여.","나비도 너무로 와요."]],
   ["곰의 생일","bear","room",2,[["오늘은 곰의 생일이에요.","room",[["bear",42,10,54],["cake",80,12,34,"pop"]]],["양이 풍선을 들고 와요.","room",[["sheep",42,10,46,"hop"],["balloon",70,40,38,"float"]]],["돼지는 빵을 가지고 와요.","room",[["pig",38,10,46,"hop"],["bread",74,16,32,"pop"]]],["강아지는 공을 물고 와요.","room",[["dog",40,10,46,"run"],["ball",74,12,26,"hop"]]],["모두 둥글게 춤을 춰요.","room",[["sheep",14,10,30,"hop"],["bear",40,10,36,"hop"],["pig",65,10,30,"hop"],["dog",88,10,28,"hop"]]],["곰은 신이 나서 둥둥 북을 울려요.","room",[["bear",36,10,52,"hop"],["drum",72,10,38,"shake"]]]],["풍선을 들고 온 친구는 누구였나요?","sheep",["pig","dog"]],["강아지는 공을 물고 와요.","강아지는 공을 뭉고 와요.","강아지는 곤을 물고 와요."]],
   ["꽃향기","flower","day",3,[["햇볕이 좋은 낮이에요.","day",[["sun",50,34,52,"puff"]]],["꽃밭에 꽃이 가득 피었어요.","day",[["flower",16,10,36,"pop"],["flower",40,10,44,"pop"],["flower",64,10,36,"pop"],["flower",87,10,42,"pop"]]],["벌이 꽃 위에서 붕붕 날아요.","day",[["flower",44,8,54],["bee",68,52,28,"float"]]],["나뭇잎 밑에서 개미가 쉬어요.","day",[["leaf",50,30,52],["ant",50,8,24,"puff"]]],["숲 끝에서 바람이 불어요.","day",[["forest",28,12,58],["wind",74,36,42,"float"]]],["꽃향기가 부엌까지 왔어요!","day",[["house",60,12,72],["flower",20,10,32,"hop"]]]],["나뭇잎 밑에서 쉰 친구는 누구였나요?","ant",["bee","butterfly"]],["꽃향기가 부엌까지 왔어요!","꼿향기가 부엌까지 왔어요!","꽃향기가 부억까지 왔어요!"]],
-  ["할머니의 국물","soup","warm",4,[["할머니가 국물을 끓여요.","warm",[["grandma",32,8,52],["soup",72,12,42,"puff"]]],["아기가 먹는 소리가 후루룩 나요.","warm",[["baby",36,8,50,"hop"],["noodle",74,12,38]]],["강아지도 문 앞에서 기다려요.","room",[["door",66,10,66],["dog",28,8,36,"puff"]]],["할아버지는 밥을 말아 먹어요.","warm",[["grandpa",32,8,52],["rice",72,12,40]]],["국물 한 방울까지 다 먹었어요.","warm",[["plate",50,14,56,"pop"]]],["몸이 따뜻해졌어요. 고맙습니다!","warm",[["baby",24,8,38,"hop"],["grandma",54,8,46],["heart",84,42,26,"puff"]]]],["문 앞에서 기다린 친구는 누구였나요?","dog",["cat","rabbit"]],["할머니가 국물을 끓여요.","할머니가 궁물을 끓여요.","할머니가 국물을 끌여요."]],
+  ["할머니의 국물","soup","warm",4,[["할머니가 국물을 끓이세요.","warm",[["grandma",32,8,52],["soup",72,12,42,"puff"]]],["아기가 먹는 소리가 후루룩 나요.","warm",[["baby",36,8,50,"hop"],["noodle",74,12,38]]],["강아지도 문 앞에서 기다려요.","room",[["door",66,10,66],["dog",28,8,36,"puff"]]],["할아버지는 밥을 말아 드세요.","warm",[["grandpa",32,8,52],["rice",72,12,40]]],["국물 한 방울까지 다 먹었어요.","warm",[["plate",50,14,56,"pop"]]],["몸이 따뜻해졌어요. 고맙습니다!","warm",[["baby",24,8,38,"hop"],["grandma",54,8,46],["heart",84,42,26,"puff"]]]],["문 앞에서 기다린 친구는 누구였나요?","dog",["cat","rabbit"]],["할머니가 국물을 끓이세요.","할머니가 궁물을 끓이세요.","할머니가 국물을 끌이세요."]],
   ["닭과 여덟 밤","hen","day",5,[["닭이 흙을 밟고 걸어요.","day",[["hen",50,10,54,"run"]]],["흙 밖으로 싹이 났어요.","day",[["leaf",50,12,34,"pop"]]],["닭은 싹을 먹지 않고 물을 줬어요.","day",[["hen",28,10,46],["water",60,34,30,"float"],["leaf",82,12,28]]],["여덟 밤이 지났어요.","night",[["eight",50,22,50,"pop"],["moon",84,62,24],["star",16,62,16,"puff"]]],["굵은 줄기에 꽃이 피었어요.","day",[["flower",50,10,70,"pop"]]],["닭은 꽃 옆에 앉아 웃었어요.","day",[["hen",34,10,48,"puff"],["flower",72,10,52]]]],["닭은 싹에게 무엇을 주었나요?","water",["milk","bread"]],["여덟 밤이 지났어요.","여덜 밤이 지났어요.","여덟 밤이 지낫어요."]],
   ["비 오는 길","umbrella","day",6,[["아침부터 비가 내렸어요.","day",[["rain",22,46,36,"float"],["rain",52,56,40,"float"],["rain",82,46,36,"float"]]],["나는 우산을 쓰고 걸었어요.","day",[["boy",48,8,42,"hop"],["umbrella",50,42,46]]],["길에서 젖은 고양이를 만났어요.","day",[["cat",50,10,46,"shake"],["rain",18,58,28,"float"],["rain",84,58,28,"float"]]],["우산을 고양이 쪽으로 기울였어요.","day",[["boy",28,8,40],["umbrella",60,38,50],["cat",64,8,30]]],["내 어깨는 젖었지만 마음은 따뜻했어요.","day",[["boy",40,8,52,"puff"],["heart",74,44,28,"puff"]]],["비가 그치고 무지개가 떴어요.","day",[["rainbow",50,40,64,"pop"],["boy",30,6,32,"hop"],["cat",68,6,28,"hop"]]]],["길에서 만난 친구는 누구였나요?","cat",["dog","rabbit"]],["비가 그치고 무지개가 떴어요.","비가 그치고 무지개가 떳어요.","비가 그치고 무지게가 떴어요."]],
   ["달팽이의 하루","snail","day",7,[["달팽이가 넓은 잎 위를 걸어요.","day",[["leaf",50,8,72],["snail",48,44,32,"float"]]],["걸음은 느리지만 급하지 않아요.","day",[["snail",50,10,58,"puff"]]],["하늘이 맑고 해가 밝게 빛나요.","day",[["sun",62,40,48,"puff"],["snail",22,8,28]]],["달팽이는 잎에 맺힌 이슬을 핥았어요.","day",[["snail",34,10,46],["water",72,34,28,"float"]]],["다리가 짧은 개미가 인사했어요.","day",[["ant",66,10,36,"hop"],["snail",26,10,40]]],["둘은 그늘에 앉아 책을 읽었어요.","day",[["tree",50,12,80],["snail",24,8,28],["book",50,8,24],["ant",74,8,24]]]],["달팽이에게 인사한 친구는 누구였나요?","ant",["bee","spider"]],["달팽이가 넓은 잎 위를 걸어요.","달팽이가 널븐 잎 위를 걸어요.","달팽이가 넓은 입 위를 걸어요."]],
@@ -1837,9 +1897,10 @@ function askDone() {
 
 /* --- 첫 화면 --- */
 function vPick() {
+  const scBtn = i => { const s = STAGES[i + 1]; return `<button class="sc${i + 1 === n ? ' on' : ''}" data-act="stage" data-n="${i + 1}"><em>${i + 1}</em><b class="hw">${s.ex}</b><strong>${s.name}</strong><small>${s.when} · ${learned(s.ids)} / ${s.ids.length}</small>${s3(stStars(i + 1))}</button>`; };
   const n = P.st, S = STAGES[n], id = chooseIds(S.ids.filter(x => WD[x].p), 1)[0], hw = [S.ex, id][+(id.length < 5)], re = P.retry.length;
   return `${header()}<div class="scroll en0"><div class="e a"><button class="today" data-act="play" data-k="mix"><small>이어서 하기 · ${n}단계</small>${pic(WD[id].p, 'bigp')}<b class="hw">${hw}</b><span class="go">${PLAYI} 시작</span></button>
-    <div class="stg ten">${range(NST, i => { const s = STAGES[i + 1]; return `<button class="sc${i + 1 === n ? ' on' : ''}" data-act="stage" data-n="${i + 1}"><em>${i + 1}</em><b class="hw">${s.ex}</b><strong>${s.name}</strong><small>${s.when} · ${learned(s.ids)} / ${s.ids.length}</small>${s3(stStars(i + 1))}</button>`; }).join('')}<div class="mor one"><button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`;
+    <div class="stg ten">${range(10, i => scBtn(i)).join('')}<div class="mor one">${scBtn(10)}<button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`;
 }
 const chips = ids => ids.map(id => `<button class="m${lvl(id)}${WD[id].sen ? ' st' : ''}" data-act="card" data-id="${esc(id)}">${esc(id)}</button>`).join('');
 function vStage() {
@@ -1854,13 +1915,13 @@ function vStage() {
 let nbAt = -1; // -1 메뉴, 0 낱말과 문장, 1 급수표, 2 우리 반 급수표, 3 틀린 것 모음
 const WR = '읽고 쓰기'; // 아래 메뉴의 이름
 const nbTop = () => eTop(WR, 'nbk', ['단계별 받아쓰기', '기본 급수표', '우리 반 급수표', '틀린 것 다시 쓰기'][nbAt], `<small class="nst">쓴 것 ${P.cnt.note}개 · 쓴 날 ${P.cnt.noteD}일</small>`, 'data-i="-1"');
-// 메뉴: 쓰기, 급수표, 읽기로 나눠요
+// 메뉴: 쓰기, 읽기, 급수표로 나눠요
 function vHub() {
   const due = wnDue().length, it = (act, d, ic, n, t, c = '') => `<button class="${c}" data-act="${act}" ${d}><i class="ic">${ico(G_ICON[ic])}</i><span><strong>${n}</strong><small>${t}</small></span></button>`;
   return `${header()}<div class="scroll en0"><div class="e g hub"><section class="pan"><h2>쓰기</h2><div class="hbw">${it('ask', '', 'ask', '어떻게 써요?', P.ask.length ? `물어본 말 ${P.ask.length}개` : '궁금한 말을 묻고 따라 써요', 'wide')}
     ${it('nbk', 'data-i="0"', 'note', '단계별 받아쓰기', `지금 ${P.st}단계`)}${it('nbk', 'data-i="3"', 're', '틀린 것 다시 쓰기', due ? `오늘 쓸 것 ${due}개` : P.wn.length ? `모은 것 ${P.wn.length}개` : '틀리면 여기 모여요', due ? 'due' : '')}</div></section>
-    <section class="pan"><h2>급수표</h2><div class="hbr">${it('nbk', 'data-i="1"', 'gp', '기본 급수표', `${gpDone()} / ${SHEETS.length}급`)}${it('nbk', 'data-i="2"', 'gp', '우리 반 급수표', P.my.length ? `${P.my.length}개` : '학교 급수표를 적어요')}</div></section>
-    <section class="pan"><h2>읽기</h2><div class="hbr">${it('hub-sh', 'data-i="0"', 'book', '이야기책', `${readBooks()} / ${BOOKS.length}권`)}${it('hub-sh', 'data-i="1"', 'book', '내 책장', P.lib.length ? `${P.lib.length}권 읽었어요` : '읽은 책을 꽂아요')}</div></section></div></div>${tabs()}`;
+    <section class="pan"><h2>읽기</h2><div class="hbr">${it('hub-sh', 'data-i="0"', 'book', '이야기책', `${readBooks()} / ${BOOKS.length}권`)}${it('hub-sh', 'data-i="1"', 'book', '내 책장', P.lib.length ? `${P.lib.length}권 읽었어요` : '읽은 책을 꽂아요')}</div></section>
+    <section class="pan"><h2>급수표</h2><div class="hbr">${it('nbk', 'data-i="1"', 'gp', '기본 급수표', `${gpDone()} / ${SHEETS.length}급`)}${it('nbk', 'data-i="2"', 'gp', '우리 반 급수표', P.my.length ? `${P.my.length}개` : '학교 급수표를 적어요')}</div></section></div></div>${tabs()}`;
 }
 /* 급수표: 학교 받아쓰기처럼 미리 보고 연습한 다음, 열 문장을 듣고 공책에 쓰고, 마지막에 한꺼번에 맞춰 봐요 */
 const sheet = k => k[0] === 'm' ? P.my.find(x => x.id === k) : SHEETS[+k.slice(1)] && { id: k, n: SHEETS[+k.slice(1)][0], t: SHEETS[+k.slice(1)][1], s: SHEETS[+k.slice(1)][2] };
@@ -2282,13 +2343,14 @@ const ST_GUIDE = [null,
   ['받침 없는 낱말', '예비 초등', '글자를 막 읽기 시작했으면', '나무, 사과처럼 받침이 없는 낱말을 써요. ㅐ와 ㅔ도 여기서 익혀요.', '나무'],
   ['받침 있는 낱말', '예비 초등', '받침 없는 낱말을 쓰면', '문, 연필처럼 소리 나는 대로 쓰는 받침을 써요.', '연필'],
   ['여러 받침', '1학년 1학기', '책은 읽는데 받침이 헷갈리면', '꽃, 부엌, 무릎처럼 소리는 비슷하지만 다르게 쓰는 받침을 익혀요.', '꽃'],
-  ['소리와 글자가 달라요', '1학년 1학기', '받침을 거의 안 틀리면', '국물은 [궁물]로 들려요. 들리는 대로 쓰면 틀리는 낱말을 규칙마다 모아 익혀요.', '국물'],
+  ['소리와 글자가 달라요', '1학년 2학기', '받침을 거의 안 틀리면', '국물은 [궁물]로 들려요. 들리는 대로 쓰면 틀리는 낱말을 규칙마다 모아 익혀요.', '국물'],
   ['쌍받침과 겹받침', '1학년 2학기', '학교, 국물을 바르게 쓰면', '밖, 닭, 앉다처럼 받침이 두 개인 낱말을 써요.', '닭'],
   ['짧은 문장', '1학년 2학기', '낱말을 잘 쓰면', '문장을 차례대로 놓고, 띄어 쓸 곳을 찾아요.', '문장'],
   ['겹받침 더 하기', '2학년 1학기', '닭, 앉다를 바르게 쓰면', '넓어요, 밟아요처럼 모양이 바뀐 말에서도 받침을 살려 써요.', '넓이'],
   ['문장 부호', '2학년 1학기', '짧은 문장을 쓰면', '마침표, 물음표, 느낌표, 쉼표, 따옴표를 알맞게 써요.', '문장'],
   ['소리가 비슷한 말', '2학년 2학기', '문장을 잘 쓰면', '반드시와 반듯이처럼 소리는 비슷한데 뜻이 다른 말을 골라 써요.', '낫다'],
-  ['자주 틀리는 말', '2학년 2학기', '맞춤법에 자신이 생기면', '돼요, 며칠, 설거지처럼 어른도 자주 틀리는 말을 익혀요.', '돼요']];
+  ['자주 틀리는 말', '2학년 2학기', '맞춤법에 자신이 생기면', '돼요, 며칠, 설거지처럼 어른도 자주 틀리는 말을 익혀요.', '돼요'],
+  ['소리가 비슷한 모음', '1학년 2학기', '받침보다 ㅐ와 ㅔ가 헷갈리면', '세수, 시계, 열쇠처럼 소리가 비슷한 모음을 골라 써요. 언제든 해도 좋아요.', '시계']];
 const stGuide = () => ST_GUIDE.map(x => x && [...x.slice(0, 4), pic(WD[x[4]]?.p) + cells(x[4])]);
 function vEdit() {
   const first = !R.profiles.length;
@@ -2509,7 +2571,7 @@ function vSettings() {
       + row('기록 옮기기', '모든 사람의 기록을 파일 하나로 저장해요. 기기를 바꾸기 전에 내보내 두세요', '<button class="pbtn w" data-act="bk-save">내보내기</button><button class="pbtn w" data-act="bk-load">불러오기</button><input type="file" id="bkfile" accept=".json,application/json" hidden>')
       + row('이전 기록으로 되돌리기', `${undoDate() ? undoDate() + ' · ' : ''}불러오기 직전 기록을 한 번 보관해요`, undoDate() ? '<button class="pbtn w" data-act="bk-undo">되돌리기</button>' : '<small>아직 보관된 기록이 없어요</small>')
       + row(`${esc(p.name)}의 기록 지우기`, '이 앱의 기록만 지워요. 되돌릴 수 없어요', '<button class="pbtn nzd" data-act="reset-all">기록 지우기</button>')],
-    ['앱 정보', row('버전', '', `<b>${credit()}</b>`) + row('화면 크기', '', `<b>${innerWidth} × ${innerHeight}</b>`) + row('기록이 있는 곳', '이 기기 안에만 저장돼요', '') + row('출처', '그림 초안: Noto Emoji (OFL) · 목소리: 이 기기의 한국어 음성', '', 1)],
+    ['앱 정보', row('버전', '', `<b>${credit()}</b>`) + row('화면 크기', '', `<b>${innerWidth} × ${innerHeight}</b>`) + row('기록이 있는 곳', '이 기기 안에만 저장돼요', '') + row('출처', '맞춤법과 발음: 국립국어원 한글 맞춤법, 표준 발음법, 표준국어대사전을 바탕으로 했어요 · 단계: 2022 개정 교육과정 국어 · 낱말과 문장, 이야기책은 새로 썼어요 · 그림 초안: Noto Emoji (OFL) · 목소리: 이 기기의 한국어 음성', '', 1)],
   ];
   return `<div class="prefs"><aside>${G_.map(([n], i) => `<button class="${pgroup === i ? 'on' : ''}" data-act="pgroup" data-i="${i}" aria-pressed="${pgroup === i}"><small>0${i + 1}</small>${n}</button>`).join('')}</aside><div class="pcol">${G_.map(([n, h], i) => `<section class="pbox${pgroup === i ? ' cho' : ''}" data-g="${i}"><h3>${n}</h3>${h}</section>`).join('')}</div></div>`;
 }
