@@ -743,7 +743,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.26.09.44';
+const VERSION = 'v26.12.26.18.09';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -2213,21 +2213,24 @@ let AS = null, arec = null; // AS { s 'ask' | 'check' | 'write', t 말, l 다른
 const askClean = t => String(t).normalize('NFC').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9 .,!?]/g, ' ').replace(/\s+/g, ' ').trim();
 // "몰랑이 집은 어떻게 써요?"에서 묻는 말과 토씨를 떼요. '가을', '마늘'처럼 토씨가 아닌 것은 앞 글자 받침을 보고 남겨요
 const askCut = t => { const c = askClean(t), u = c.replace(/\s*(어떻게|어떡해|어떻해)\s*(써|쓰|적).*$/, ''); if (u === c) return c; const m = u.match(/^(.*[가-힣])\s?([은을는를])$/); return m && !!split(m[1].slice(-1))[2] === '은을'.includes(m[2]) ? m[1] : u; };
-const askAlts = l => [...new Set(l.map(askCut).filter(Boolean).flatMap((t, i) => i ? [t] : [t, t.replace(/ /g, '')]))].filter(t => t.length <= ASK_MAX).slice(0, 4);
+// 짧은 말을 잘 알아듣게 '책 책 책'이나 '책가방 할 때 책'처럼 말해도 돼요. '빵빵' 같은 말도 있어서 원래 말도 보기에 남겨요
+const askShort = t => { const w = t.replace(/^.+ 할 ?때 (?=.)/, ''), u = w.replace(/ /g, '').replace(/^(.+?)\1+$/, '$1'); return u === w.replace(/ /g, '') ? [w] : / /.test(w) || w.length > u.length * 2 ? [u, w] : [w, u]; };
+const askAlts = l => [...new Set(l.map(askCut).filter(Boolean).flatMap(askShort).flatMap((t, i) => i ? [t] : [t, t.replace(/ /g, '')]))].filter(t => t.length <= ASK_MAX).slice(0, 4);
 const askStop = () => { const x = arec; arec = null; try { x?.abort(); } catch (e) {} }, askSay = m => { toast(m, 3500); speak(m); };
 function askListen() {
   if (arec) { askStop(); render(); return; }
   if (!SRec) { askSay('이 기기에서는 말로 물어볼 수 없어요. 적어서 물어봐요!'); return; }
   if (!navigator.onLine) { askSay('말로 물어보려면 인터넷이 필요해요. 적어서 물어봐요!'); return; }
-  hush(); askKeep(); const x = new SRec(); let got = false, bad = false; x.lang = 'ko-KR'; x.maxAlternatives = 5; x.interimResults = false; arec = x;
+  hush(); askKeep(); const x = new SRec(); let got = false, bad = false; const again = '잘 못 들었어요. 짧은 말은 ‘책 어떻게 써요?’처럼 길게 말해 봐요!'; x.lang = 'ko-KR'; x.maxAlternatives = 5; x.interimResults = true; arec = x; let part = []; // 짧은 말은 끝맺음(isFinal) 없이 끝날 때가 많아서 들은 데까지 모아 둬요
   const mine = () => arec === x && view === 'ask' && AS, end = m => { arec = null; render(); if (m) askSay(m); };
-  x.onresult = e => {
-    if (!mine()) return; got = true; const raw = [...e.results[0]].map(a => a.transcript), l = askAlts(raw); arec = null;
-    if (!l.length) { render(); askSay(raw.some(t => askClean(t).length > ASK_MAX) ? '말이 조금 길어요. 짧게 다시 말해 봐요!' : '잘 못 들었어요. 다시 말해 봐요!'); return; }
+  const take = raw => {
+    got = true; const l = askAlts(raw); arec = null; try { x.abort(); } catch (e) {}
+    if (!l.length) { render(); askSay(raw.some(t => askClean(t).length > ASK_MAX) ? '말이 조금 길어요. 짧게 다시 말해 봐요!' : again); return; }
     Object.assign(AS, { s: 'check', t: l[0], l }); render(); speak(l[0], true, null, .8);
   };
-  x.onerror = e => { if (!mine()) return; bad = true; end({ 'not-allowed': '마이크가 꺼져 있어요. 부모님이 마이크를 허용해 주세요.', 'service-not-allowed': '이 기기에서는 말로 물어볼 수 없어요. 적어서 물어봐요!', 'audio-capture': '마이크를 찾지 못했어요. 적어서 물어봐요!', network: '인터넷이 약해서 못 들었어요. 적어서 물어봐요!', aborted: '' }[e.error] ?? '잘 못 들었어요. 다시 말해 봐요!'); };
-  x.onend = () => { if (mine() && !got && !bad) end('잘 못 들었어요. 다시 말해 봐요!'); };
+  x.onresult = e => { if (!mine()) return; const r = e.results[e.results.length - 1], l = [...r].map(a => a.transcript).filter(t => t.trim()); if (l.length) part = l; if (r.isFinal !== false && part.length) take(part); };
+  x.onerror = e => { if (!mine()) return; if (part.length) { take(part); return; } bad = true; end({ 'not-allowed': '마이크가 꺼져 있어요. 부모님이 마이크를 허용해 주세요.', 'service-not-allowed': '이 기기에서는 말로 물어볼 수 없어요. 적어서 물어봐요!', 'audio-capture': '마이크를 찾지 못했어요. 적어서 물어봐요!', network: '인터넷이 약해서 못 들었어요. 적어서 물어봐요!', aborted: '' }[e.error] ?? again); };
+  x.onend = () => { if (!mine() || got || bad) return; part.length ? take(part) : end(again); };
   try { x.start(); } catch (e) { end('이 기기에서는 말로 물어볼 수 없어요. 적어서 물어봐요!'); return; }
   setTimeout(() => { if (arec === x) try { x.stop(); } catch (e) {} }, 9000); render();
 }
@@ -2250,7 +2253,7 @@ function vAsk() {
     return page('다른 말 묻기', 'as-re', '잘 썼어요!', `<span class="asr">${LIS('듣기', 'as-hear')}</span>`, `<div class="pan asw"><svg viewBox="-4 -4 ${w * 200} ${h * 200}" role="img" aria-label="내가 쓴 ${esc(AS.t)}">${L.map(q => `<g transform="translate(${q.x * 200} ${q.y * 200})"><rect width="192" height="192" rx="18"/><text x="96" y="150" text-anchor="middle">${esc(q.c)}</text><g class="ink">${inkOf(AS, q.i)}</g></g>`).join('')}</svg></div>
     <div class="asb"><button class="wd" data-act="as-again">안 보고 쓰기</button><button class="next" data-act="as-re">다른 말 묻기</button></div>`);
   }
-  const on = !!arec, talk = G.mic ? `<b class="ask2">${on ? '듣고 있어요. 말해 봐요!' : '쓰고 싶은 말을 말해 봐요!'}</b><button class="asm${on ? ' on' : ''}" data-act="as-mic" aria-label="${on ? '그만 듣기' : '말하기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><small>${on ? '다 말했으면 기다려요' : '누르고 말하면 글자로 보여 줘요'}</small>`
+  const on = !!arec, talk = G.mic ? `<b class="ask2">${on ? '듣고 있어요. 말해 봐요!' : '쓰고 싶은 말을 말해 봐요!'}</b><button class="asm${on ? ' on' : ''}" data-act="as-mic" aria-label="${on ? '그만 듣기' : '말하기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><small>${on ? '다 말했으면 기다려요' : '짧은 말은 ‘책 어떻게 써요?’처럼 말하면 잘 알아들어요'}</small>`
     : `<b class="ask2">쓰고 싶은 말을 적어 봐요!</b><span class="ash">부모님께: 설정에서 ‘말로 물어보기’를 켜면 아이가 말로 물어볼 수 있어요.</span><button class="wd" data-act="as-set">부모님 설정 열기</button>`;
   const form = `<div class="pan l asf"><small>${G.mic ? '말하기 어려우면 적어요' : '여기에 적어요'}</small><div><input id="asT" maxlength="${ASK_MAX}" autocomplete="off" value="${esc(AS.x)}" placeholder="예: 공룡 박물관" aria-label="쓰고 싶은 말"><button class="wd" data-act="as-type">보기</button></div></div>`;
   return page(WR, 'tab', '어떻게 써요?', `<b class="exn">물어본 말 ${P.ask.length}개</b>`, `<div class="asq${G.mic ? '' : ' off'}"><div class="pan asv">${talk}</div><div class="rgt">${form}<div class="pan l asl"><small>${P.ask.length ? '내가 물어본 말 (누르면 다시 써요)' : '물어본 말이 여기에 모여요'}</small><div class="asc hw">${P.ask.map(a => `<button data-act="as-old" data-t="${esc(a.t)}">${esc(a.t)}</button>`).join('')}</div></div></div></div>`, 'data-v="words"');
