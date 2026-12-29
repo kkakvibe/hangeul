@@ -722,6 +722,30 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(min-width:700px) and (orientation:portrait){.lb .bt p{font-size:calc(28*var(--px))}.lb .mean{font-size:calc(21*var(--px))}}
 .lb .mean{word-break:keep-all}.lb .scn{min-height:calc(130*var(--px))!important}@media(orientation:landscape) and (max-height:560px){.lb .bt p{font-size:calc(14*var(--px))!important;line-height:1.3}.lb .bl .sp1{width:calc(34*var(--px));height:calc(34*var(--px));font-size:calc(16*var(--px))}.lb .bl .wh{height:calc(34*var(--px))}}
 .lb .bt p button{font:inherit;letter-spacing:inherit;color:inherit;background:none;padding:0;border:0;display:inline;text-align:left;min-height:0}
+/*<PLAY>*/
+.crs:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.wpm{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:calc(14*var(--px));flex:1;min-height:0}.wpm .pan{padding:calc(16*var(--px));gap:calc(12*var(--px));justify-content:center;align-items:stretch}.wpm h2{margin:0;text-align:left;font-size:calc(25*var(--px));color:var(--acc)}.wpg3,.wpg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12*var(--px));flex:1}.wpg2{grid-template-columns:1fr 1fr}
+.wpm button{background:#fff;border:2.5px solid #EDC9D9;border-radius:calc(22*var(--px));color:#3A1F2B;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6*var(--px));padding:calc(10*var(--px)) 4px;min-width:0;word-break:keep-all;text-align:center}.wpm .hw{font-size:calc(46*var(--px));line-height:1}.wpm strong{font-size:calc(22*var(--px))}.wpm small{font-size:calc(15*var(--px));line-height:1.4}.wpm img{width:calc(96*var(--px));height:calc(96*var(--px));object-fit:contain}.wpm .pr{display:flex}.wpm .pr img{width:calc(76*var(--px));height:calc(76*var(--px));margin:0 -6px}.wpm .wpl{flex:none;flex-direction:row;min-height:calc(54*var(--px));font-weight:800;font-size:calc(18*var(--px));background:#FFF6D9;border-color:#EFD98F}
+.wp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(26*var(--px));align-items:center;color:#3A1F2B}.wl,.wr{display:flex;flex-direction:column;gap:calc(20*var(--px));min-width:0}.wp img{object-fit:contain}
+.wq2{display:flex;align-items:center;gap:calc(14*var(--px))}.wq2>img{width:calc(120*var(--px));height:calc(120*var(--px));flex:none}.wb{position:relative;flex:1;background:#fff;border:2.5px solid #EDC9D9;border-radius:calc(24*var(--px));padding:calc(16*var(--px)) calc(20*var(--px));font-weight:700;font-size:calc(25*var(--px));line-height:1.5;word-break:keep-all}.wb::before{content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border:solid #EDC9D9;border-width:0 0 2.5px 2.5px;transform:translateY(-50%) rotate(45deg)}.wb u,.wbig u{text-decoration:none;color:var(--a);background:#FBE3ED;border-radius:10px;padding:0 5px}
+.wan{display:flex;justify-content:center;gap:calc(10*var(--px))}.wan b{width:calc(74*var(--px));height:calc(74*var(--px));display:grid;place-items:center;border-radius:calc(18*var(--px));background:#FDEBF2;border:3px dashed #D98AA9;font-size:calc(42*var(--px));color:#fff}.wan b.f{background:var(--a);border:3px solid var(--a)}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12*var(--px))}.wg button,.wt button{font-family:inherit;background:#fff;border:3px solid #EDC9D9;border-radius:calc(22*var(--px));color:#3A1F2B;font-weight:800;min-width:0}.wg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6*var(--px));min-height:calc(150*var(--px));padding:calc(8*var(--px)) 2px;font-size:calc(26*var(--px));word-break:keep-all}.wg .pic{width:calc(86*var(--px));height:calc(86*var(--px))}.wg .ok{border-color:#2E8B57;background:#E9F7EF}.wp .out{opacity:.3}.wg .ok.out{opacity:1}
+.wt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(12*var(--px))}.wt.n5,.wt.n6{grid-template-columns:repeat(3,minmax(0,1fr))}.wt button{min-height:calc(82*var(--px));font-size:calc(38*var(--px))}.wt .no{animation:wno .3s;border-color:#D7263D}@keyframes wno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.less .wt .no{animation:none}
+.wh2{margin:0;text-align:center;font-weight:700;font-size:calc(21*var(--px));min-height:1.5em;word-break:keep-all}.wh2 b{color:var(--a)}.wf{display:flex;justify-content:center;align-items:center;gap:calc(12*var(--px))}.wp .wh{font-family:inherit;min-height:calc(56*var(--px));padding:0 calc(26*var(--px));border-radius:99px;background:#FFF6D9;border:2.5px solid #EFD98F;font-weight:800;font-size:calc(19*var(--px));color:#3A1F2B}.wp .wh:disabled{opacity:.45}.wp .wr>.wh{align-self:center}
+.wcc{display:flex;flex-wrap:wrap;gap:calc(6*var(--px)) calc(5*var(--px));align-items:center;align-content:flex-start;background:#fff;border:2.5px solid #EDC9D9;border-radius:calc(20*var(--px));padding:calc(10*var(--px));max-height:calc(170*var(--px));overflow:auto}.wcc span{padding:calc(4*var(--px)) calc(11*var(--px));border-radius:99px;background:#FDEBF2;font-weight:800;font-size:calc(18*var(--px))}.wcc .me{background:#FFF0BF}.wcc i{font-style:normal;color:var(--a);font-weight:800}
+.wtw{display:grid;grid-template-columns:1fr 1fr;gap:calc(12*var(--px))}.wtw div{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:calc(22*var(--px));border:3px solid #EADDE2;background:#fff;padding:calc(8*var(--px));opacity:.5;font-size:calc(18*var(--px))}.wtw .on{border-color:var(--a);background:#FDEBF2;opacity:1}.wtw img{width:calc(90*var(--px));height:calc(90*var(--px))}.wbig{text-align:center;font-weight:800;font-size:calc(46*var(--px));line-height:1.35;background:#fff;border:2.5px solid #EDC9D9;border-radius:calc(24*var(--px));padding:calc(8*var(--px))}#wcT{width:100%;box-sizing:border-box;border:3px solid #D98AA9;border-radius:calc(20*var(--px));min-height:calc(64*var(--px));text-align:center;font:800 calc(25*var(--px))/1.2 inherit;font-family:inherit;color:#3A1F2B;background:#fff}#wcT::placeholder{font-weight:600;font-size:calc(17*var(--px));color:#8b6b78}
+.rdl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(10*var(--px))}.rdl>*{background:#fff;border:2.5px solid #EDC9D9;border-radius:calc(18*var(--px));min-height:calc(92*var(--px));padding:calc(10*var(--px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit;color:#3A1F2B;text-align:center;min-width:0;word-break:keep-all}.rdl>span{font-weight:800;font-size:calc(30*var(--px));color:#7a5a66;border-style:dashed;background:none}.rdl b{font-size:calc(22*var(--px));color:var(--a)}.rdl small{font-size:calc(14*var(--px));line-height:1.35}
+.rpA{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rpA span{background:#fff;border:2px solid #EDC9D9;border-radius:99px;padding:4px 12px;font-weight:800}
+@media(orientation:portrait),(max-width:699px){.wpm{display:flex;flex-direction:column}.wpm .pan{flex:1}.wp{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:calc(20*var(--px))}.rdl{grid-template-columns:1fr 1fr}}
+@media(max-width:699px) and (orientation:portrait){.wpm .hw{font-size:calc(36*var(--px))}.wpm strong{font-size:calc(19*var(--px))}.wpm small{font-size:calc(13.5*var(--px))}.wpm .pan{padding:calc(12*var(--px))}.wq2>img{width:calc(92*var(--px));height:calc(92*var(--px))}.wq2{gap:calc(12*var(--px))}.wb{font-size:calc(22*var(--px));padding:calc(12*var(--px)) calc(14*var(--px))}.wg button{min-height:calc(138*var(--px));font-size:calc(22*var(--px))}.crs button{font-size:calc(17*var(--px))}.crs:has(button:nth-child(4)) small{font-size:calc(12*var(--px));white-space:nowrap}}
+@media(max-height:700px) and (orientation:portrait){.wp,.wl,.wr{gap:calc(10*var(--px))}.wg button{min-height:calc(108*var(--px))}.wg .pic{width:calc(62*var(--px));height:calc(62*var(--px))}.wan b{width:calc(58*var(--px));height:calc(58*var(--px));font-size:calc(34*var(--px))}.wt button{min-height:calc(62*var(--px))}.wtw img{width:calc(58*var(--px));height:calc(58*var(--px))}.wbig{font-size:calc(36*var(--px));padding:2px}.wcc{max-height:calc(88*var(--px))}#wcT{min-height:calc(52*var(--px))}.wpm img{width:calc(66*var(--px));height:calc(66*var(--px))}.wpm .pr img{width:calc(54*var(--px));height:calc(54*var(--px))}.wpm h2{font-size:calc(20*var(--px))}.wpm .wpl{min-height:44px}.wpm .pan{gap:calc(7*var(--px))}}
+@media(orientation:landscape) and (max-height:560px){.wpm{gap:8px}.wpm .pan{padding:6px 10px;gap:5px}.wpm h2{font-size:16px}.wpm .hw{font-size:22px}.wpm strong{font-size:15px}.wpm small{font-size:12px;line-height:1.25}.wpm button{padding:3px;gap:1px;border-radius:12px}.wpm img{width:44px;height:44px}.wpm .pr img{width:40px;height:40px}.wpm .wpl{min-height:34px;font-size:14px}.wp{gap:14px}.wl,.wr{gap:7px}.wq2>img{width:62px;height:62px}.wb{font-size:15px;padding:7px 12px;line-height:1.4}.wan b{width:42px;height:42px;font-size:25px;border-radius:10px}.wg{gap:7px}.wg button{min-height:88px;font-size:16px;border-radius:12px;gap:2px}.wg .pic{width:50px;height:50px}.wt{gap:7px}.wt button{min-height:46px;font-size:24px;border-radius:12px}.wh2{font-size:14px}.wp .wh{min-height:36px;font-size:14px}.wtw img{width:42px;height:42px}.wtw div{padding:3px;font-size:13px}.wbig{font-size:26px;padding:2px}#wcT{min-height:38px;font-size:17px;border-radius:12px}#wcT::placeholder{font-size:13px}.wcc{max-height:62px;padding:5px;border-radius:12px}.wcc span{font-size:13px;padding:2px 8px}}
+@media(orientation:landscape) and (min-height:561px){.wp{gap:calc(40*var(--px))}.wq2>img{width:calc(170*var(--px));height:calc(170*var(--px))}.wb{font-size:calc(31*var(--px));padding:calc(24*var(--px)) calc(26*var(--px))}.wan b{width:calc(92*var(--px));height:calc(92*var(--px));font-size:calc(54*var(--px))}.wg button{min-height:calc(230*var(--px));font-size:calc(32*var(--px))}.wg .pic{width:calc(128*var(--px));height:calc(128*var(--px))}.wt button{min-height:calc(112*var(--px));font-size:calc(50*var(--px))}.wh2{font-size:calc(25*var(--px))}.wcc span{font-size:calc(22*var(--px))}.wcc{max-height:calc(210*var(--px))}.wtw img{width:calc(130*var(--px));height:calc(130*var(--px))}.wbig{font-size:calc(60*var(--px))}#wcT{min-height:calc(84*var(--px));font-size:calc(30*var(--px))}.wpm .hw{font-size:calc(70*var(--px))}.wpm strong{font-size:calc(26*var(--px))}.wpm small{font-size:calc(18*var(--px))}.wpm img{width:calc(150*var(--px));height:calc(150*var(--px))}.wpm .pr img{width:calc(104*var(--px));height:calc(104*var(--px))}}
+@media(min-width:700px) and (orientation:portrait){.wp{gap:calc(34*var(--px))}.wq2>img{width:calc(180*var(--px));height:calc(180*var(--px))}.wb{font-size:calc(32*var(--px))}.wg button{min-height:calc(230*var(--px));font-size:calc(32*var(--px))}.wg .pic{width:calc(130*var(--px));height:calc(130*var(--px))}.wan b{width:calc(96*var(--px));height:calc(96*var(--px));font-size:calc(56*var(--px))}.wt button{min-height:calc(116*var(--px));font-size:calc(52*var(--px))}.wh2{font-size:calc(26*var(--px))}.wtw img{width:calc(150*var(--px));height:calc(150*var(--px))}.wcc span{font-size:calc(22*var(--px))}.wpm .hw{font-size:calc(70*var(--px))}.wpm strong{font-size:calc(27*var(--px))}.wpm small{font-size:calc(18*var(--px))}.wpm img{width:calc(150*var(--px));height:calc(150*var(--px))}.wpm .pr img{width:calc(112*var(--px));height:calc(112*var(--px))}}
+@media(max-height:700px) and (orientation:portrait){.wp,.wl,.wr{gap:7px}.wq2>img{width:66px;height:66px}.wb{font-size:17.5px;padding:7px 12px;line-height:1.42}.wan b{width:46px;height:46px;font-size:28px;border-radius:12px}.wg button{min-height:94px;font-size:18px}.wg .pic{width:54px;height:54px}.wt{gap:8px}.wt button{min-height:52px;font-size:27px}.wh2{font-size:16.5px}.wp .wh{min-height:44px;font-size:16px}.wtw img{width:46px;height:46px}.wtw div{padding:4px;font-size:15px}.wbig{font-size:29px}#wcT{min-height:46px;font-size:20px}.wcc{max-height:74px;padding:6px}.wcc span{font-size:15px}.wpm{gap:8px}.wpm .pan{padding:8px 10px;gap:5px}.wpm h2{font-size:17px}.wpm .hw{font-size:25px}.wpm strong{font-size:16.5px}.wpm small{font-size:12.5px;line-height:1.3}.wpm button{padding:5px 2px;gap:2px}.wpm img{width:52px;height:52px}.wpm .pr img{width:46px;height:46px}.wpm .wpl{font-size:15.5px}}
+@media(max-width:699px) and (orientation:portrait) and (min-height:701px){.wcc{max-height:calc(130*var(--px))}.wl,.wr{gap:calc(17*var(--px))}}
+@media(min-width:700px) and (min-height:561px){.rdl small{font-size:calc(18*var(--px))}.rdl b{font-size:calc(26*var(--px))}}
+/*</PLAY>*/
 </style>
 </head>
 <body>
@@ -729,7 +753,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.29.22.08';
+const VERSION = 'v26.12.30.08.21';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -788,7 +812,7 @@ let G = Object.assign({ sound: true, voice: true, vhigh: true, vname: '', taps: 
 const reduced = () => G.lessMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 배지용 누적 수. run은 틀리지 않고 이어서 푼 수, r 판 수, pf 다 맞힌 판, k 놀이별 판 수, st 단계 [판, 다 맞힌 판], re 다시 풀어 맞힌 수, note 공책에 쓴 낱말, noteD 공책에 쓴 날
 const newCnt = () => ({ days: 0, run: 0, best: 0, r: 0, pf: 0, k: {}, st: {}, re: 0, clean: 0, card: 0, note: 0, noteD: 0, gp: 0, gp100: 0, wnD: 0, bk: 0, ask: 0, memD: 0, say: 0 });
-const newProfileData = () => ({ album: { unread: [], wear: '', outfit: 0, met: [], gear: 0 }, cnt: newCnt(), wd: {}, retry: [], er: {}, gp: {}, my: [], wn: [], mem: null, bk: {}, lib: [], ask: [], st: 1, gk: '', book: { round: 0, got: [] }, badges: {}, solvedTotal: 0, soloTotal: 0, log: {},
+const newProfileData = () => ({ album: { unread: [], wear: '', outfit: 0, met: [], gear: 0 }, cnt: newCnt(), wd: {}, retry: [], er: {}, gp: {}, my: [], wn: [], mem: null, bk: {}, rd: {}, lib: [], ask: [], st: 1, gk: '', book: { round: 0, got: [] }, badges: {}, solvedTotal: 0, soloTotal: 0, log: {},
   tlOn: true, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', rate: 20, daily: { d: '', stars: 0, done: [] } });
 const loadP = id => { const d = store.get('p.' + id, {}), n = newProfileData(), p = Object.assign(n, d); p.cnt = Object.assign(newCnt(), d.cnt); p.album = Object.assign(newProfileData().album, d.album); if (!d.wn) p.wn = p.retry.map(x => ({ t: x.id, c: 0, due: 0 })); { const a = '부딪혔어요', b = '부딪쳤어요'; if (p.wd[a]) { p.wd[b] = Math.max(p.wd[a], p.wd[b] || 0); delete p.wd[a]; } p.retry.forEach(x => { if (x.id === a) x.id = b; }); p.wn.forEach(x => { if (x.t === a) x.t = b; }); } p.lib = (Array.isArray(p.lib) ? p.lib : []).filter(b => b && typeof b.t === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(b.d)); p.ask = (Array.isArray(p.ask) ? p.ask : []).filter(a => a && typeof a.t === 'string' && a.t); return p; };
 let P = null; // 아래 준비가 다 끝나면(start) 읽음
@@ -1812,7 +1836,7 @@ const G_ICON = { honor: 'M12 20V7M6 12l6-6 6 6M5 3h14', net: 'M12 9a3 3 0 1 0 0 
 };
 const ico = d => `<svg class="ei" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const PLAYI = '<svg class="ei" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.500v15L19 12z"/></svg>';
-const GNAME = { honor: '높임말로 바꾸기', net: '낱말 그물', dict: '국어사전 차례', bone: '짝이 맞는 말', role: '문장에서 하는 일', when: '뜻과 어울리는 때', half: '속담 이어 말하기', mean: '무슨 뜻일까요', word: '어떤 말일까요', fix: '글 고치는 기자', sum: '가장 하고 싶은 말',  mix: '섞어서 하기', make: '글자 맞추기', fill: '빈칸 채우기', pick: '바른 글자 고르기', order: '문장 만들기', space: '띄어쓰기', mark: '문장 부호 넣기', note: '받아쓰기', wn: '틀린 것 다시 쓰기', book: '이야기책', re: '다시 풀기', mem: '다시 만나기', say: '따라 말하기' };
+const GNAME = { honor: '높임말로 바꾸기', net: '낱말 그물', dict: '국어사전 차례', bone: '짝이 맞는 말', role: '문장에서 하는 일', when: '뜻과 어울리는 때', half: '속담 이어 말하기', mean: '무슨 뜻일까요', word: '어떤 말일까요', fix: '글 고치는 기자', sum: '가장 하고 싶은 말',  mix: '섞어서 하기', make: '글자 맞추기', fill: '빈칸 채우기', pick: '바른 글자 고르기', order: '문장 만들기', space: '띄어쓰기', mark: '문장 부호 넣기', note: '받아쓰기', wn: '틀린 것 다시 쓰기', book: '이야기책', re: '다시 풀기', mem: '다시 만나기', say: '따라 말하기', rd: '수수께끼', wc: '끝말잇기' };
 const GDESC = { honor: '웃어른께 맞는 말로', net: '이어지는 말 넣기', dict: '사전에 나오는 차례로', bone: '어울리는 끝말 고르기', role: '누가, 무엇을 찾기', when: '속담이 어울리는 때', half: '뒤에 올 말 고르기', mean: '말을 보고 뜻 고르기', word: '뜻을 보고 말 고르기', fix: '틀린 곳 세 군데 찾기', sum: '글을 읽고 한 줄로',  make: '듣고 글자 조각으로 만들기', fill: '빠진 조각 하나 찾기', pick: '바르게 쓴 것 고르기', order: '듣고 차례로 놓기', space: '띄어 쓸 곳 누르기', mark: '알맞은 부호 고르기', note: '듣고 바르게 쓰기', say: '듣고 내 목소리와 비교하기' };
 const GASK = { honor: '웃어른께 맞는 높임말로 바꿔요', net: '이어지는 말을 모두 넣어요', dict: '국어사전에 먼저 나오는 낱말부터 눌러요', bone: '짝이 맞는 말을 골라요', role: '이 말은 문장에서 어떤 일을 할까요?', when: '알맞은 것을 골라요', half: '뒤에 이어질 말을 골라요', mean: '무슨 뜻일까요?', word: '어떤 말일까요?', fix: '글에서 틀린 곳을 눌러 고쳐요', sum: '글쓴이가 가장 하고 싶은 말은 무엇일까요?',  make: '잘 듣고 글자를 만들어요', fill: '빠진 조각은 무엇일까요?', pick: '바르게 쓴 것은 어느 것일까요?', order: '잘 듣고 차례로 눌러 문장을 만들어요', space: '띄어 쓸 곳을 눌러요', mark: '빈칸에 어떤 부호를 쓸까요?', note: '잘 듣고 공책에 연필로 써요', say: '잘 듣고 또박또박 따라 말해요' };
 const pic = (p, c = '') => p ? `<img class="pic ${c}" src="img/${p}.webp" alt="" draggable="false">` : '';
@@ -2115,7 +2139,7 @@ function askQ() {
 /* --- 놀이 화면 --- */
 const LIS = (t, act, x = '') => `<button class="lis" data-act="${act}" ${x}>${ico(G_ICON.find)} ${t}</button>`;
 const eTop = (back, act, title, right = '', d = '') => `<div class="tp"><button class="nzb" data-back data-act="${act}" ${d}>${back}</button><h2>${title}</h2>${right}</div>`;
-const backName = g => g.k === 'gp' ? '급수표' : g.k === 're' || g.k === 'mem' ? '한글 놀이' : g.k === 'note' ? '받아쓰기' : g.k === 'wn' ? '틀린 것' : g.k === 'book' ? '책장' : '놀이 고르기', backView = g => g.k === 'gp' ? 'sheet' : g.k === 're' || g.k === 'mem' ? 'pick' : g.k === 'note' || g.k === 'wn' ? 'words' : g.k === 'book' ? 'shelf' : 'stage';
+const backName = g => g.k === 'rd' || g.k === 'wc' ? '말놀이' : g.k === 'gp' ? '급수표' : g.k === 're' || g.k === 'mem' ? '한글 놀이' : g.k === 'note' ? '받아쓰기' : g.k === 'wn' ? '틀린 것' : g.k === 'book' ? '책장' : '놀이 고르기', backView = g => g.k === 'rd' || g.k === 'wc' ? 'pick' : g.k === 'gp' ? 'sheet' : g.k === 're' || g.k === 'mem' ? 'pick' : g.k === 'note' || g.k === 'wn' ? 'words' : g.k === 'book' ? 'shelf' : 'stage';
 function vGame() {
   const q = qNow(), dots = `<span class="dt" role="img" aria-label="${GR.qs.length}문제 가운데 ${GR.i + 1}번째">${GR.qs.map((x, i) => `<i class="${i === GR.i ? 'now' : x.done ? x.miss ? 'okm' : 'ok' : ''}"></i>`).join('')}</span>`;
   return `${header()}<div class="scroll en0"><div class="e g${q.g === 'note' && penTab() && !q.show ? ' fit' : ''}">${eTop(backName(GR), 'g-out', ['re', 'wn', 'mem'].includes(GR.k) ? GNAME[GR.k] : GNAME[q.g], dots)}<div class="two${q.g === 'note' ? ' nt' : ''}${q.g === 'note' && penTab() && !q.show ? ' wpg' : ''}" id="gq">${gBody(q)}</div></div></div>${tabs()}`;
@@ -2384,13 +2408,168 @@ function askDone() {
   const m = `${AS.t}, 다 썼어요!${a?.give ? ` 별 ${a.give}개를 받았어요.` : ''}${nb.length ? ` 새 배지 ${nb.length}개를 받았어요!` : ''}`; toast(m, 3500); speak(m); if (a || nb.length) { openGift(giftList({ ...(a || { newFriends: [] }), newBadges: nb })); checkBook(); }
 }
 
+// @말놀이 시작: 글은 tools/hangeul/play에서 고치고 play.py를 돌려요
+const RID_ = `@쉬움
+우산:umbrella|비가 오면 활짝 펴지고, 비가 그치면 꼭 접혀요.|나비:butterfly|나무:tree
+달팽이:snail|집을 등에 지고 느릿느릿 기어가요. 비 오는 날을 좋아해요.|토끼:rabbit|새:bird
+눈사람:snowman|추울 때는 씩씩한데, 따뜻해지면 점점 작아져요.|인형:doll|로봇:robot
+시계:clock|발도 없는데 하루 종일 쉬지 않고 돌아요.|의자:chair|침대:bed
+양말:sock|늘 둘이 짝이에요. 신발 속으로 먼저 들어가요.|모자:hat|외투:coat
+장갑:gloves|손가락마다 방이 하나씩 있어요. 겨울에 인기가 많아요.|양말:sock|모자:hat
+무지개:rainbow|비가 그치면 하늘에 놓이는 알록달록한 다리예요.|구름:cloud|해:sun
+벌:bee|꽃마다 찾아다니며 달콤한 꿀을 모아요.|개미:ant|거미:spider
+거미:spider|줄을 쳐 놓고 가만히 손님을 기다려요.|벌:bee|개미:ant
+당근:carrot|머리는 초록, 몸은 주황이에요. 땅속에 숨어 있어요.|감자:potato|버섯:mushroom
+수박:watermelon|겉은 초록 줄무늬인데, 속은 빨갛고 까만 점이 콕콕 박혀 있어요.|바나나:banana|포도:grape
+칫솔:toothbrush|털이 났는데 동물은 아니에요. 아침저녁으로 입안을 청소해요.|연필:pencil|숟가락:spoon
+연필:pencil|일을 하면 할수록 키가 작아져요.|가위:scissors|책:book
+가위:scissors|입을 벌렸다 다물었다 하면 종이가 둘로 나뉘어요.|연필:pencil|열쇠:key
+풍선:balloon|바람을 먹으면 뚱뚱해지고, 손을 놓치면 날아가요.|공:ball|사과:apple
+침대:bed|다리가 넷인데 걷지 않아요. 밤마다 나를 재워 줘요.|문:door|시계:clock
+비누:soap|물을 만나면 거품이 보글보글. 쓸수록 나는 작아지고 손은 깨끗해져요.|컵:cup|칫솔:toothbrush
+책:book|입이 없는데 이야기를 아주 많이 들려줘요.|시계:clock|가방:bag
+달:moon|밤하늘에서 날마다 모양이 조금씩 바뀌어요.|해:sun|무지개:rainbow
+열쇠:key|몸은 작지만 큰 문을 열 수 있어요.|연필:pencil|우산:umbrella
+@보통
+그림자|해가 뜨면 나를 졸졸 따라다니고, 불을 끄면 사라져요.|몸은 온통 까만색이에요
+메아리|산에서 “야호!” 하면 내 말을 똑같이 따라 해요.|모습은 보이지 않고 소리만 들려요
+거울|내가 웃으면 웃고, 찡그리면 찡그려요. 말은 한마디도 안 해요.|세수할 때 자주 만나요
+고드름|겨울이면 지붕 끝에서 거꾸로 자라요.|얼음으로 되어 있어요
+신호등|빨간 눈을 뜨면 모두 멈추고, 초록 눈을 뜨면 건너가요.|횡단보도 옆에 서 있어요
+냉장고|한여름에도 배 속은 겨울이에요.|부엌에 있고 음식을 넣어 둬요
+세탁기|더러운 옷을 먹고 빙글빙글 돌다가 깨끗한 옷을 내놓아요.|양말도 잘 먹어요
+선풍기|더운 날이면 고개를 이리저리 저으며 바람을 불어 줘요.|날개가 있지만 날지 못해요
+청소기|먼지만 먹고 살아요. 밥을 먹을 때 아주 시끄러워요.|바닥을 밀고 다녀요
+승강기|방이 통째로 오르락내리락해요. 숫자를 누르면 데려다줘요.|높은 건물에 있어요
+지우개|틀린 글자를 없애 주느라 내 몸은 자꾸 닳아요.|연필과 단짝이에요
+단풍잎|여름에는 초록 옷, 가을에는 빨간 옷을 입어요.|아기 손바닥을 닮았어요
+이불|낮에는 곱게 접혀 있고, 밤에는 나를 따뜻하게 덮어 줘요.|베개와 단짝이에요
+안경|두 다리를 귀에 걸고 코 위에 앉아요.|눈이 잘 안 보일 때 써요
+젓가락|키가 같은 둘이 힘을 합쳐 반찬을 집어요. 혼자서는 못 해요.|숟가락과 단짝이에요
+고슴도치|등에 바늘을 잔뜩 지고 다니지만 바느질은 못 해요.|놀라면 몸을 동그랗게 말아요
+캥거루|배에 주머니가 있어요. 그 안에는 아기가 들어 있어요.|두 발로 껑충껑충 뛰어요
+민들레|하얀 솜털을 후 불면 바람을 타고 날아가요.|봄에 노란 꽃이 피어요
+올챙이|어릴 때는 꼬리로 헤엄치다가, 자라면 이름이 바뀌어요.|자라면 폴짝폴짝 뛰어요
+빨대|한쪽 끝은 컵 속에, 한쪽 끝은 입속에 있어요.|우유를 쪽쪽 마실 때 써요
+@어려움
+어제|오늘이 하룻밤을 자고 나면 얻는 이름이에요.|내일의 반대쪽에 있어요
+나이|먹어도 배부르지 않아요. 해마다 누구나 하나씩 먹어요.|새해가 되면 하나 늘어요
+이름|분명히 내 것인데, 나보다 남이 더 많이 써요.|선생님도 친구도 나를 이것으로 불러요
+약속|손가락을 걸고 만들어요. 깨지면 소리는 안 나는데 마음이 아파요.|꼭 지켜야 해요
+비밀|나 혼자 알고 있을 때는 있는데, 모두에게 말하면 사라져요.|귀에 대고 소곤소곤 말해요
+구멍|파내고 덜어 낼수록 더 커져요.|양말에 생기면 발가락이 쏙 나와요
+발자국|걸으면 걸을수록 내 뒤에 많이 남아요.|눈 위에서 잘 보여요
+꿈|눈을 감아야 볼 수 있어요. 잠에서 깨면 사라져요.|밤마다 다른 이야기가 나와요
+바람|손도 없는데 문을 열고 나뭇잎을 흔들어요.|연을 날릴 때 꼭 필요해요
+소문|발이 없는데 온 마을을 돌아다녀요. 갈수록 커지기도 해요.|사람의 입에서 입으로 옮겨 다녀요
+물음표|궁금할 때 문장 끝에 서요. 허리가 굽었고 발밑에 점이 하나 있어요.|이렇게 생겼어요 → ?
+계단|올라가기도 하고 내려가기도 하는데, 늘 그 자리에 있어요.|승강기가 없으면 꼭 만나요
+지도|강에는 물이 없고, 산에는 나무가 없고, 마을에는 사람이 없어요.|길을 찾을 때 펼쳐 봐요
+배|먹기도 하고, 타기도 하고, 내 몸에도 있어요.|배고플 때 꼬르륵 소리가 나요
+눈|하늘에서 내리면 차갑고, 얼굴에 있으면 반짝여요.|겨울에는 뭉쳐서 놀아요
+밤|해가 지면 찾아오고, 가을에는 가시 껍질 속에서 나와요.|구워 먹으면 맛있어요
+말|들판을 달리기도 하고, 입에서 나오기도 해요.|가는 것이 고와야 오는 것도 고와요
+다리|강 위에 놓여 있기도 하고, 내 몸을 받쳐 주기도 해요.|책상에도 네 개 있어요
+사전|낱말들이 가나다 차례로 줄을 서서 사는 집이에요.|모르는 말이 있을 때 찾아가요
+달력|열두 달이 차례로 들어 있어요. 빨간 날이 많으면 모두 좋아해요.|생일에 동그라미를 쳐 둬요`, CW_ = `가방 가위 가지 가수 가을 가게 가구 가족 가로수 가루 가면 간식 간장 감자 감기 강아지 강물 강가 개미 개구리 개나리 거미 거북이 거울 거실 거위 거인 건물 고양이 고구마 고래 고추 고기 고드름 고무줄 고슴도치 고무신 공책 공원 공기 공룡 공주 과일 과자 과수원 과학 교실 교문 교통 구름 구두 구슬 구급차 국수 국자 국물 국기 그림 그네 그릇 그림자 그물 기차 기린 기름 기와집 기러기 기타 김밥 김치 나무 나비 나팔 나라 나팔꽃 나이테 낙타 낙엽 낙하산 날개 날씨 남자 남극 너구리 노래 노을 노트 농구 농부 농장 눈사람 눈물 눈썹 다리 다람쥐 다리미 단추 단풍잎 단감 달팽이 달력 달걀 달나라 당근 당나귀 대문 대추 대나무 도토리 도넛 도시락 도마뱀 도서관 도장 도자기 도로 돌고래 돌다리 동물 동생 동화책 동전 동네 동굴 돼지 두부 두더지 두루미 두꺼비 드럼 드레스 딸기 라면 라디오 로봇 로켓 리본 리코더 마늘 마을 마차 마이크 마루 마당 만두 만화 말벌 매미 매실 머리 머리띠 메뚜기 메아리 메주 모자 모래 모기 모래성 목도리 목걸이 목욕탕 무지개 무릎 무당벌레 무대 문어 문제 문구점 물고기 물개 물감 물통 물총 미역 미소 미끄럼틀 미술관 미나리 바나나 바다 바지 바위 바람개비 바늘 바구니 바퀴 박쥐 박수 박물관 반지 반바지 반찬 발가락 발자국 방석 방울 방학 방패 배추 배꼽 배구 배낭 버스 버섯 벌집 벌레 벽돌 벽시계 별자리 병원 병아리 보자기 보름달 보물 보리 복숭아 복도 봄비 부엌 부채 부엉이 부리 부자 북극 북극곰 불꽃 비누 비행기 비둘기 비옷 비빔밥 비밀 빗자루 빗방울 빵집 사과 사자 사탕 사슴 사진 사다리 사전 사마귀 산소 산딸기 산토끼 산길 새우 새싹 새집 색종이 색연필 생일 생선 생쥐 생강 서점 서랍 서리 선물 선생님 선풍기 선인장 세수 세탁기 세모 소나기 소나무 소금 소리 소방차 소풍 소라 손가락 손수건 손님 손뼉 수박 수건 수영장 수레 수달 수염 수저 숟가락 시계 시장 시소 시금치 시골 식탁 식물 식구 식빵 신발 신호등 신문 실내화 실로폰 실뜨기 쌀밥 아기 아빠 아이스크림 아침 아파트 아버지 안경 안개 알사탕 알밤 양말 양파 양초 어머니 어부 어깨 어항 어린이 얼음 얼룩말 얼굴 엄마 여우 여름 여행 연필 연못 연꽃 연날리기 열쇠 열매 오이 오리 오징어 오렌지 오소리 오솔길 옥수수 온도계 옷장 옷걸이 우산 우유 우비 우주 우체통 우표 우물 원숭이 유리 유리창 유치원 유자 윷놀이 은행 은하수 은행잎 음악 음식 음표 의사 의자 이불 이마 이슬 이름 이야기 이웃 인형 인사 일기장 일기 입술 자동차 자전거 자두 자석 자물쇠 자라 잠자리 잠옷 장갑 장미 장난감 장화 장구 저울 저녁 저금통 전화기 전등 전구 접시 제비 제기차기 조개 조끼 조약돌 종이 종이배 주사위 주스 주머니 주전자 줄넘기 줄무늬 지우개 지구 지도 지갑 지렁이 지하철 지붕 집게 차표 차례 참새 참외 참기름 창문 책상 책가방 책꽂이 청소기 청개구리 초콜릿 초승달 초록색 축구 축구공 치마 치약 치과 치즈 친구 침대 카메라 카드 캥거루 커튼 컴퓨터 코끼리 코스모스 코알라 코뿔소 콩나물 크레파스 타조 탈춤 태극기 태양 태권도 터널 토끼 토마토 토끼풀 트럭 트라이앵글 파도 파인애플 파랑새 팔찌 팔꿈치 팥빵 팥죽 편지 포도 포크 표지판 풀잎 풀밭 풍선 풍차 피아노 피리 피자 하늘 하마 하품 하루 학교 학생 한복 한글 한옥 할머니 할아버지 해바라기 해파리 해돋이 향기 허수아비 허리 호랑이 호박 호루라기 호두 호수 화분 화가 화살 화산 활쏘기 회전목마 휴지 휴지통`;
+const RID = []; { let lv = -1; for (const l of RID_.split('\n')) { if (l[0] === '@') { lv++; continue; } const [a, q, x, y] = l.split('|'), [w, p] = a.split(':'); RID.push({ lv, w, p, q, no: lv ? null : [x, y].map(o => o.split(':')), hint: lv ? x : '' }); } }
+const RLV = ['쉬움', '보통', '어려움'], RLT = ['그림에서 골라요', '글자를 맞춰요', '생각을 뒤집어요'], rdGot = (lv, p = P) => RID.filter((r, i) => (lv == null || r.lv === lv) && p.rd[r.w + r.lv]).length;
+const CW = CW_.split(' '), CF = {}; CW.forEach(w => (CF[w[0]] = CF[w[0]] || []).push(w));
+// 두음 법칙: '리'로 끝나면 '이'로 시작해도 돼요
+const duum = c => { const n = c.charCodeAt(0) - 0xAC00, a = Math.floor(n / 588), v = Math.floor(n % 588 / 28), i = [2, 3, 6, 7, 12, 17, 20].includes(v); return a === 5 ? String.fromCharCode(0xAC00 + n + (i ? 6 : -3) * 588) : a === 2 && i ? String.fromCharCode(0xAC00 + n + 9 * 588) : ''; };
+const cNext = (w, used) => (CF[w.at(-1)] || []).filter(x => x !== w && !used.includes(x));
+let RD = null, WC = null; // 수수께끼 { lv, qs, i, miss, out, got, tiles, done, hint } · 끝말잇기 { two, l 낱말들, opt, out, n, miss, me, end }
+const fr1 = (a, c = '') => `<img class="${c}" src="friends/${a}-1.webp" alt="" draggable="false">`, pal = () => cur().animal === 'tiger' ? 'rabbit' : 'tiger';
+function vPlayMenu() {
+  const b = (act, d, big, t, s, c = '') => `<button class="${c}" data-act="${act}" ${d}><b class="hw">${big}</b><strong>${t}</strong><small>${s}</small></button>`, all = rdGot();
+  return `<div class="wpm"><section class="pan"><h2>수수께끼</h2><div class="wpg3">${RLV.map((t, i) => b('rd', `data-n="${i}"`, ['?', '??', '???'][i], t, `${RLT[i]}<br>${rdGot(i)} / ${RID.filter(r => r.lv === i).length}`)).join('')}</div><button class="wpl" data-act="rd-list">맞힌 수수께끼 모음 <b>${all} / ${RID.length}</b></button></section>
+    <section class="pan"><h2>끝말잇기</h2><div class="wpg2"><button data-act="wc" data-n="0">${fr1('tiger')}<strong>호리와 겨루기</strong><small>여덟 번 이으면 이겨요</small></button><button data-act="wc" data-n="1"><span class="pr">${fr1(cur().animal)}${fr1(pal())}</span><strong>둘이서 하기</strong><small>${P.cnt.wcB ? `가장 길게 ${P.cnt.wcB}개` : '번갈아 말해요'}</small></button></div></section></div>`;
+}
+/* 수수께끼 */
+const rdNow = () => RID[RD.qs[RD.i]], rdSay = () => speak(rdNow().q + ' 나는 무엇일까요?', true);
+function rdStart(lv, one) {
+  const l = RID.map((r, i) => i).filter(i => RID[i].lv === lv), nw = mix(l.filter(i => !P.rd[RID[i].w + lv])), qs = one != null ? [one] : [...nw, ...mix(l.filter(i => !nw.includes(i)))].slice(0, 5);
+  RD = { lv, qs, i: 0, miss: 0 }; rdSet(); go('rd'); rdSay();
+}
+function rdSet() {
+  const r = rdNow(); Object.assign(RD, { out: [], got: 0, done: false, hint: false });
+  if (!r.lv) { RD.tiles = mix([[r.w, r.p], ...r.no]); return; }
+  const oth = mix([...new Set(RID.filter(x => x.lv && x.w !== r.w).flatMap(x => [...x.w]))].filter(c => !r.w.includes(c)));
+  RD.tiles = mix([...r.w, ...oth.slice(0, r.w.length < 3 ? 6 - r.w.length : 2 + r.w.length % 2)]);
+}
+const dotsOf = (n, i) => `<span class="dt" role="img" aria-label="${n}개 가운데 ${i + 1}번째">${range(n, j => `<i class="${j === i ? 'now' : j < i ? 'ok' : ''}"></i>`).join('')}</span>`;
+function vRiddle() {
+  const r = rdNow(), D = RD, b = (x, cls, html) => `<button class="${cls} ${D.out.includes(x) ? 'out' : ''} ${D.done && !r.lv && D.tiles[x][0] === r.w ? 'ok' : ''}" data-act="rd-pick" data-i="${x}" ${D.done || D.out.includes(x) ? 'disabled' : ''}>${html}</button>`;
+  return `${header()}<div class="scroll en0"><div class="e g">${eTop('말놀이', 'wp-out', `수수께끼 · ${RLV[D.lv]}`, dotsOf(D.qs.length, D.i))}<div class="wp"><div class="wl"><div class="wq2">${fr1('tiger')}<div class="wb">${r.q}<br>나는 무엇일까요?</div></div>
+    <div class="wan" aria-label="${r.w.length}글자">${[...r.w].map((c, i) => `<b class="${D.done || r.lv && i < D.got ? 'f' : ''}">${D.done || r.lv && i < D.got ? c : ''}</b>`).join('')}</div></div>
+    <div class="wr">${r.lv ? `<div class="wt n${D.tiles.length}">${D.tiles.map((c, i) => b(i, 'tl', c)).join('')}</div>` : `<div class="wg">${D.tiles.map(([w, p], i) => b(i, '', pic(p) + w)).join('')}</div>`}
+    <p class="wh2" aria-live="polite">${D.done ? '딩동댕! 맞혔어요!' : D.hint ? r.lv ? r.hint : `첫 글자는 ‘${r.w[0]}’예요` : ''}</p>
+    <div class="wf">${LIS('다시 듣기', 'rd-say')}${D.done ? `<button class="next" data-act="rd-next">${D.i + 1 < D.qs.length ? '다음 수수께끼' : '다 풀었어요'}</button>` : `<button class="wh" data-act="rd-hint" ${D.hint ? 'disabled' : ''}>도움말</button>`}</div></div></div></div></div>${tabs()}`;
+}
+function rdPick(i) {
+  const D = RD, r = rdNow(); if (!D || D.done || D.out.includes(i)) return;
+  const ok = r.lv ? D.tiles[i] === r.w[D.got] : D.tiles[i][0] === r.w;
+  if (!ok) { D.miss++; SFX.bad(); if (r.lv) { D.bad = i; render(); document.querySelectorAll('.tl')[i]?.classList.add('no'); } else { D.out.push(i); render(); } return; }
+  if (r.lv) { D.out.push(i); D.got++; if (D.got < r.w.length) { SFX.tap(); render(); return; } }
+  D.done = true; P.rd[r.w + r.lv] = 1; dayLog(); saveP(); SFX.ok(); render(); setTimeout(() => { if (RD === D && D.done && view === 'rd') speak(r.w, true); }, 600);
+}
+function rdNext() {
+  if (!RD?.done) return; hush(); if (RD.i + 1 < RD.qs.length) { RD.i++; rdSet(); SFX.tap(); render(); rdSay(); return; }
+  const { lv, qs, miss } = RD; if (qs.length < 2) { RD = null; go('rdl'); return; }
+  P.cnt.rd = (P.cnt.rd || 0) + 1; const a = award('rd' + lv, miss ? miss < 4 ? 2 : 1 : 3, 0, '수수께끼'), newBadges = checkBadges(); saveP();
+  showReward({ g: { st: 0, k: 'rd', lv, qs: [] }, miss, before: 0, newBadges, ...a, what: `<b>수수께끼</b> ${RLV[lv]} · 다섯 개를 풀었어.`, tip: '식구에게도 수수께끼를 내 볼까요?', art: qs.map(i => RID[i].w) }); RD = null;
+}
+function vRdList() {
+  return `${header()}<div class="scroll en0"><div class="e s">${eTop('말놀이', 'wp-out', '맞힌 수수께끼 모음', `<b class="exn">${rdGot()} / ${RID.length}</b>`)}${RLV.map((t, lv) => `<b class="rn">${t}</b><div class="rdl">${RID.map((r, i) => r.lv !== lv ? '' : P.rd[r.w + lv] ? `<button data-act="rd-one" data-i="${i}"><b>${r.w}</b><small>${r.q}</small></button>` : '<span aria-label="아직 못 만난 수수께끼">?</span>').join('')}</div>`).join('')}</div></div>${tabs()}`;
+}
+/* 끝말잇기 */
+const WCN = 8, wcLast = () => WC.l.at(-1), wcUsed = () => WC.l.map(x => x.w);
+function wcStart(two) {
+  WC = { two, l: [], out: [], n: 0, miss: 0, me: true, txt: '' };
+  WC.way = two ? [mix(CW).find(w => cNext(w, []).length > 3)] : wcPath(WCN * 2); WC.l.push({ w: WC.way[0], h: 1 }); if (!two) wcOpt(); go('wc'); wcSay();
+}
+// 호리와 겨루기는 끝까지 이어지는 길(호리, 나, 호리, 나 …)을 먼저 찾아 둬서 중간에 막히지 않아요
+function wcPath(n) {
+  let left; const dig = l => { if (l.length === n) return l; if (!left--) return null; for (const x of mix(cNext(l.at(-1), l))) { const p = dig([...l, x]); if (p) return p; } return null; };
+  for (;;) for (const w of mix(CW)) { left = 400; const p = dig([w]); if (p) return p; }
+}
+function wcOpt() {
+  const h = wcLast().w, z = [h.at(-1), duum(h.at(-1))]; WC.out = []; WC.ans = WC.way[WC.l.length];
+  WC.opt = mix([WC.ans, ...mix(CW).filter(x => !z.includes(x[0]) && !WC.way.includes(x)).slice(0, 2)]);
+}
+const wcSay = () => { const w = wcLast().w; w && speak(WC.two ? `${w}. ${w.at(-1)}${josa(w.at(-1), '으로')} 시작하는 말을 떠올려 봐요` : `나는 ${w}! 이제 네 차례야.`, true); };
+const wcChain = () => `<div class="wcc" id="wcc">${WC.l.map(x => `<span class="${x.h ? '' : 'me'}">${x.w ? esc(x.w) : '♪'}</span>`).join('<i>›</i>')}</div>`;
+function vChain() {
+  const W = WC, w = wcLast().w, c = w.at(-1), d = c && duum(c), dn = d ? ` (‘${d}’도 돼요)` : '';
+  const top = eTop('말놀이', 'wp-out', W.two ? '둘이서 끝말잇기' : '끝말잇기', W.two ? `<b class="exn">${W.l.length}개</b>` : dotsOf(WCN, W.n));
+  if (!W.two) return `${header()}<div class="scroll en0"><div class="e g">${top}<div class="wp"><div class="wl">${wcChain()}<div class="wq2">${fr1('tiger')}<div class="wb">나는 <b>${w.slice(0, -1)}<u>${c}</u></b>! 이제 네 차례야.</div></div></div><div class="wr"><p class="wh2">‘<b>${c}</b>’${josa(c, '으로')} 시작하는 말을 골라요</p><div class="wg">${W.opt.map((x, i) => `<button class="${W.out.includes(i) ? 'out' : ''}" data-act="wc-pick" data-i="${i}" ${W.out.includes(i) ? 'disabled' : ''}>${pic(WD[x]?.p)}${x}</button>`).join('')}</div><div class="wf">${LIS('다시 듣기', 'wc-say')}</div></div></div></div></div>${tabs()}`;
+  return `${header()}<div class="scroll en0"><div class="e g">${top}<div class="wp"><div class="wl"><div class="wtw"><div class="${W.me ? 'on' : ''}">${fr1(cur().animal)}<b>${esc(cur().name)}</b></div><div class="${W.me ? '' : 'on'}">${fr1(pal())}<b>함께하는 사람</b></div></div><div class="wbig">${w ? `${esc(w.slice(0, -1))}<u>${esc(c)}</u>` : '말로 이었어요'}</div><p class="wh2">${w ? `‘<b>${esc(c)}</b>’${josa(c, '으로')} 시작하는 말${dn}` : '방금 말한 낱말의 끝 글자로 이어요'}</p></div>
+    <div class="wr"><input id="wcT" maxlength="8" autocomplete="off" value="${esc(W.txt)}" placeholder="낱말을 써요 (말로만 해도 돼요)" aria-label="이을 낱말"><button class="next" data-act="wc-ok">이었어요</button>${wcChain()}<button class="wh" data-act="wc-end">이제 그만할래요</button></div></div></div></div>${tabs()}`;
+}
+function wcPick(i) {
+  const W = WC, x = W.opt[i]; if (W.out.includes(i)) return; if (x !== W.ans) { W.out.push(i); W.miss++; SFX.bad(); render(); return; }
+  SFX.ok(); W.l.push({ w: x }); if (++W.n >= WCN) { wcDone(); return; } W.l.push({ w: W.way[W.l.length], h: 1 }); wcOpt(); render(); wcSay();
+}
+function wcOk() {
+  const W = WC, t = (document.getElementById('wcT')?.value || '').replace(/\s/g, ''), w = wcLast().w, no = m => { W.txt = t; toast(m, 3000); SFX.bad(); };
+  if (t) { if (!/^[가-힣]{2,8}$/.test(t)) return no('두 글자가 넘는 한글 낱말로 써 주세요.'); if (w && t[0] !== w.at(-1) && t[0] !== duum(w.at(-1))) return no(`‘${w.at(-1)}’${josa(w.at(-1), '으로')} 시작해야 해요.`); if (wcUsed().includes(t)) return no('벌써 나온 낱말이에요!'); }
+  W.l.push({ w: t, h: W.me ? 0 : 1 }); W.txt = ''; W.me = !W.me; W.n++; SFX.tap(); render();
+}
+function wcDone() {
+  const W = WC, two = W.two, n = two ? W.l.length : W.n; hush(); if (two && W.n < 1) { WC = null; go('pick'); return; }
+  P.cnt.wc = (P.cnt.wc || 0) + 1; if (two) P.cnt.wcB = Math.max(P.cnt.wcB || 0, n); dayLog();
+  const a = award(two ? 'wc2' : 'wc', two ? n > 5 ? 3 : 2 : W.miss ? W.miss < 4 ? 2 : 1 : 3, 0, '끝말잇기'), newBadges = checkBadges(); saveP();
+  showReward({ g: { st: 0, k: 'wc', two, qs: [] }, miss: W.miss, before: 0, newBadges, ...a, what: two ? `<b>둘이서 끝말잇기</b> · 낱말 ${n}개를 이었어.` : `<b>끝말잇기</b> · ${n}번이나 이었어. 네가 이겼어!`, tip: two ? '다음에는 더 길게 이어 볼까요?' : '식구와 둘이서도 해 볼까요?', art: W.l.map(x => x.w).filter(Boolean) }); WC = null;
+}
+document.addEventListener('keydown', e => { if (e.target.id === 'wcT' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); wcOk(); } });
+// @말놀이 끝
 /* --- 첫 화면 --- */
-const CRS = [['첫걸음', 1, 5], ['더 멀리', 6, 11], ['말 부자', 12, 17]]; let crsAt = null; // 고르지 않으면 지금 단계가 있는 묶음
+const CRS = [['첫걸음', 1, 5], ['더 멀리', 6, 11], ['말 부자', 12, 17], ['말놀이']]; let crsAt = null; // 고르지 않으면 지금 단계가 있는 묶음
 function vPick() {
   const scBtn = i => { const s = STAGES[i + 1]; return `<button class="sc${i + 1 === n ? ' on' : ''}" data-act="stage" data-n="${i + 1}"><em>${i + 1}</em><b class="hw">${s.ex}</b><strong>${s.name}</strong><small>${s.when} · ${learned(s.ids)} / ${s.ids.length}</small>${s3(stStars(i + 1))}</button>`; };
   const n = P.st, S = STAGES[n], id = chooseIds(S.ids.filter(x => WD[x].p), 1)[0], hw = [S.ex, id][+(id.length < 5)], re = P.retry.length, due = memDue().length, at = crsAt ?? CRS.findIndex(c => n <= c[2]);
-  return `${header()}<div class="scroll en0"><div class="e a c2"><div class="crs" role="group" aria-label="단계 묶음">${CRS.map(([t, a, b], i) => `<button class="${at === i ? 'on' : ''}" data-act="crs" data-i="${i}" aria-pressed="${at === i}">${t}<small>${a}~${b}단계</small></button>`).join('')}</div><button class="today" data-act="play" data-k="mix"><small>이어서 하기 · ${n}단계</small>${pic(hw === id ? WD[id].p : 'book', 'bigp')}<b class="hw">${hw}</b><span class="go">${PLAYI} 시작</span></button>
-    <div class="stg">${range(CRS[at][2] - CRS[at][1] + 1, i => i + CRS[at][1] - 1).map(scBtn).join('')}<div class="mor two2r"><button class="${due ? 'y' : ''}" data-act="${due ? 'mem-go' : 'mem-no'}"><i class="ic">${ico(G_ICON.mix)}</i><span><strong>다시 만나기</strong><small>${due ? `오늘 만날 것 ${due}개` : '익힌 것이 모여요'}</small></span></button><button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`;
+  return `${header()}<div class="scroll en0"><div class="e a c2"><div class="crs" role="group" aria-label="단계 묶음">${CRS.map(([t, a, b], i) => `<button class="${at === i ? 'on' : ''}" data-act="crs" data-i="${i}" aria-pressed="${at === i}">${t}<small>${a ? `${a}~${b}단계` : '수수께끼·끝말'}</small></button>`).join('')}</div>${at === 3 ? vPlayMenu() + `</div></div>${tabs()}` : `<button class="today" data-act="play" data-k="mix"><small>이어서 하기 · ${n}단계</small>${pic(hw === id ? WD[id].p : 'book', 'bigp')}<b class="hw">${hw}</b><span class="go">${PLAYI} 시작</span></button>
+    <div class="stg">${range(CRS[at][2] - CRS[at][1] + 1, i => i + CRS[at][1] - 1).map(scBtn).join('')}<div class="mor two2r"><button class="${due ? 'y' : ''}" data-act="${due ? 'mem-go' : 'mem-no'}"><i class="ic">${ico(G_ICON.mix)}</i><span><strong>다시 만나기</strong><small>${due ? `오늘 만날 것 ${due}개` : '익힌 것이 모여요'}</small></span></button><button data-act="play" data-k="re" ${re ? '' : 'data-off="1"'}><i class="ic">${ico(G_ICON.re)}</i><span><strong>다시 풀기</strong><small>${re ? `틀린 것 ${re}개` : '틀리면 여기 모여요'}</small></span></button></div></div></div></div>${tabs()}`}`;
 }
 const chips = ids => ids.map(id => `<button class="m${lvl(id)}${WD[id].sen ? ' st' : ''}" data-act="card" data-id="${esc(id)}">${esc(id)}</button>`).join('');
 function vStage() {
@@ -2538,6 +2717,8 @@ function wave(id, b, color) {
   pk.forEach((v, i) => { const h = Math.max(6, H * .92 * v / mx); c.beginPath(); c.roundRect ? c.roundRect(i * 12 + 2, (H - h) / 2, 8, h, 4) : c.rect(i * 12 + 2, (H - h) / 2, 8, h); c.fill(); });
 }
 const GACT = {
+  rd: d => rdStart(+d.n), 'rd-pick': d => rdPick(+d.i), 'rd-next': () => rdNext(), 'rd-say': () => rdSay(), 'rd-hint': () => { RD.hint = true; SFX.tap(); render(); const r = rdNow(); speak(r.lv ? r.hint.replace(/→.*/, '') : `첫 글자는 ${r.w[0]}예요`, true); }, 'rd-list': () => { SFX.tap(); go('rdl'); }, 'rd-one': d => rdStart(RID[+d.i].lv, +d.i),
+  wc: d => wcStart(d.n === '1'), 'wc-pick': d => wcPick(+d.i), 'wc-say': () => wcSay(), 'wc-ok': () => wcOk(), 'wc-end': () => wcDone(), 'wp-out': () => { SFX.tap(); RD = WC = null; crsAt = 3; go('pick'); },
   'hub-sh': d => { shAt = +d.i; GACT.shelf(); },
   'wp-at': d => { const D = padNow(); if (!D || +d.i < 0) return; D.at = +d.i; SFX.tap(); padDraw(); }, 'wp-undo': () => { const D = padNow(), i = D ? D.k.findLastIndex(k => k[0] === D.at) : -1; if (i < 0) return; D.k.splice(i, 1); SFX.tap(); padDraw(); },
   'wp-clear': () => { const D = padNow(); if (!D) return; D.k = D.k.filter(k => k[0] !== D.at); SFX.tap(); padDraw(); }, pen: d => { P.pen = d.v; saveP(); SFX.tap(); render(); },
@@ -2665,6 +2846,7 @@ const BADGES = [...badgeSet('all', '', [
   ['도장·칭호', '#D7263D', [
     ...[10, 30, 50, 100, 200, 300].map(n => ['stamp' + n, `도장 ${n}개`, String(n), `도장 ${n}개 모으기`, P => P.stamps.length, n]),
     ...[1, 2, 3].map(n => ['tier' + n, TITLES[n + 1], '칭' + n, `${TITLES[n + 1]} 칭호 받기`, P => tierOf(P) > n ? 1e4 : P.stamps.length, P => (PACES[P.pace] || PACES.normal)[n + 1]])]],
+  ['말놀이', '#C2416F', [...[1, 10, 30, 60].map(n => ['rd' + n, n === 1 ? '첫 수수께끼' : `수수께끼 ${n}개`, n + '개', `서로 다른 수수께끼 ${n}개 맞히기`, P => Object.keys(P.rd || {}).length, n]), ...[1, 10, 30].map(n => ['wc' + n, n === 1 ? '첫 끝말잇기' : `끝말잇기 ${n}판`, n + '판', `끝말잇기 ${n}판 하기`, P => P.cnt.wc || 0, n])]],
 ]), ...range(NST, i => i + 1).flatMap(s => badgeSet('s' + s, `${s}단계`, [
   ['놀이', '#3FA7D6', [
     ...[1, 5, 15, 40].map(n => [`s${s}r${n}`, `${n}판`, n + '판', `${s}단계 놀이 ${n}판 끝내기`, stN(s, 0), n]),
@@ -2793,12 +2975,13 @@ function render() {
   else if (!GR) view = 'pick';
   if (view === 'sheet' && (!GP || !sheet(GP.k))) view = 'words';
   if (view === 'ask' && !AS) view = 'pick';
+  if (view === 'rd' && !RD || view === 'wc' && !WC) view = 'pick';
   if (view === 'book' && !BKV || view === 'libnew' && !LF) view = 'shelf';
-  const V = { who: vWho, pedit: vEdit, pick: vPick, stage: vStage, game: vGame, words: vWords, sheet: vSheet, shelf: vShelf, ask: vAsk, libnew: vLibNew, book: vBook, stamps: vStamps, badges: vBadges, parent: vParent, reward: vReward }[view] || vPick;
+  const V = { who: vWho, pedit: vEdit, pick: vPick, stage: vStage, game: vGame, words: vWords, sheet: vSheet, shelf: vShelf, ask: vAsk, libnew: vLibNew, book: vBook, rd: vRiddle, rdl: vRdList, wc: vChain, stamps: vStamps, badges: vBadges, parent: vParent, reward: vReward }[view] || vPick;
   const key = view + (view === 'ask' ? AS.s : '') + ptab + bookTab + nbAt + (GP?.step || ''), old = app.querySelector('.scroll'), y = old && render.key === key ? old.scrollTop : 0; render.key = key; // 같은 화면을 다시 그리면 보던 자리 그대로
   app.className = 'v-' + view; document.body.classList.toggle('less', !!G.lessMotion);
   app.innerHTML = V();
-  fitHeader(); if (y) app.querySelector('.scroll').scrollTop = y;
+  fitHeader(); { const c = document.getElementById('wcc'); if (c) c.scrollTop = 1e4; } if (y) app.querySelector('.scroll').scrollTop = y;
   if (orientOpen) app.insertAdjacentHTML('beforeend', vOrient());
   if (offStep) app.insertAdjacentHTML('beforeend', vOff());
   if (tlUpOpen) app.insertAdjacentHTML('beforeend', vTlUp());
@@ -2830,20 +3013,21 @@ function showReward(r) {
 const callName = n => { const c = n.charCodeAt(n.length - 1) - 0xAC00; return n ? esc(n) + (c >= 0 && c <= 11171 ? (c % 28 ? '아' : '야') : '') + ', ' : ''; };
 function vReward() {
   const r = lastReward, g = r.g, rate = P.rate, solo = !r.miss, gname = g.k === 'gp' ? `<b>${esc(g.name)}</b> 급수표` : g.st ? `<b>${g.st}단계</b> ${GNAME[g.k]}` : g.k === 'book' ? `이야기책 <b>${BOOKS[g.n][0]}</b>` : GNAME[g.k];
-  const what = `${gname} · ${g.k === 'gp' ? `${g.n}문장 가운데 ${g.n - g.w}개를 맞혔어.` : g.k === 'book' ? '한 권을 다 읽었어.' : g.k === 'say' ? '소리 내어 말했어.' : r.note ? `받아쓰기로 ${g.qs.length}개를 썼어.` : solo ? '하나도 안 틀렸어.' : `다시 고르기 ${r.miss}번`}`;
+  const what = r.what || `${gname} · ${g.k === 'gp' ? `${g.n}문장 가운데 ${g.n - g.w}개를 맞혔어.` : g.k === 'book' ? '한 권을 다 읽었어.' : g.k === 'say' ? '소리 내어 말했어.' : r.note ? `받아쓰기로 ${g.qs.length}개를 썼어.` : solo ? '하나도 안 틀렸어.' : `다시 고르기 ${r.miss}번`}`;
   const up = g.st && stStars(g.st) > r.before, wrong = g.qs.filter(q => q.miss);
   const notes = [r.why, up && `${g.st}단계 별이 ${stStars(g.st)}개가 됐어요!`, wrong.length && (r.note ? '틀린 것은 다음 받아쓰기에 먼저 나와요' : '틀린 문제는 다시 풀기에 모아 뒀어요'), !r.note && g.k !== 'say' && r.give && r.earned < 3 && '한 번도 안 틀리면 별 3개를 받아요'].filter(Boolean);
   if (g.k === 'say') notes.unshift('본보기와 번갈아 들으면 점점 또렷해져요');
   if (g.k === 'wn') { notes.length = 0; notes.push(g.grad ? `졸업했어요: ${g.grad.map(esc).join(', ')}` : wrong.length ? '틀린 것은 내일 다시 써 봐요' : '맞게 쓴 것은 며칠 뒤에 또 나와요', ...(r.why ? [r.why] : [])); }
   if (g.k === 'book') { notes.length = 0; notes.push(g.sp ? '헷갈린 문장은 받아쓰기의 틀린 것에 모아 뒀어요' : '책 속 문장도 바르게 골랐어요', ...(r.why ? [r.why] : [])); }
+  if (r.tip) { notes.length = 0; notes.push(r.tip, ...(r.why ? [r.why] : [])); }
   if (!notes.length) notes.push(TALK[cur().animal][1]);
   if (g.k === 'gp') { notes.length = 0; notes.push(r.sc === 100 ? '합격이에요! 합격증은 급수표에서 언제든 볼 수 있어요' : g.w ? '틀린 문장은 급수표에 노랗게 표시해 뒀어요' : '끝까지 잘 썼어요', ...(r.why ? [r.why] : [])); }
   const got = [...r.newFriends.map(f => `<div class="gotf"><div class="stamp big${f.gold ? ' gold' : ''}">${friendSVG(f.t, 76, f.r, f.gold)}</div><span>${f.gold ? '반짝 도장! ' : ''}새 한글 친구 <b>${esc(friendName(f.t, f.r))}</b>${josa(PIECE[f.t].name, '을')} 만났어요!<small>${f.done ? `한글 친구 ${PIECES.length}명을 다 모았어요! 다음은 ${esc(roundName(f.r + 1).trim())} 친구들이에요` : ''}</small></span></div>`),
     r.tierUp && `<p>새 칭호 <b>${r.tierUp}</b></p>`, r.friend && `<p>새 캐릭터 <b>${r.friend}</b></p>`].filter(Boolean);
   const stB = g.k === 'gp' && r.sc === 100 ? `<button data-act="cert" data-k="${g.sk}">합격증 보기</button>` : '<button data-act="tab" data-v="stamps">도장판 보기</button>', bk = `<button class="rpBack" data-back data-act="r-out">‹ ${backName(g) + josa(backName(g), '으로')} 돌아가기</button>`;
   return `${header()}<div class="scroll"><div class="resultPlus"><button class="spk saybtn" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
-    <div class="rpHero">${myAvatar(150)}<div class="rpSpeech"><h2>${callName(cur().name)}${g.k === 'gp' ? `${r.sc}점!` : g.k === 'book' ? '잘 읽었어!' : solo && !r.note && g.k !== 'say' ? '모두 맞혔어!' : '끝까지 해냈어!'}</h2><p>${what}</p><div class="rpScore">${r.give ? `${range(3, i => STAR(28, i < r.give ? '#F5B700' : '#E8DCCB')).join('')}<b>별 ${r.give}개</b><span>한 판 완료!</span>` : '<b>오늘 별은 벌써 받았어!</b>'}</div></div></div>
-    <div class="rpCoach">${g.k === 'book' ? pic(BOOKS[g.n][1], 'bigp') : `<div class="rpW${g.qs.some(q => WD[q.id].sen) ? ' long' : ''}">${g.qs.map(q => `<button class="${q.miss ? 'no' : ''}" data-act="r-hear" data-id="${esc(q.id)}">${pic(WD[q.id].p)}${esc(q.id)}</button>`).join('')}</div>`}<div><b>${notes[0]}</b>${notes.slice(1).map(t => `<small>${t}</small>`).join('')}</div></div>
+    <div class="rpHero">${myAvatar(150)}<div class="rpSpeech"><h2>${callName(cur().name)}${g.k === 'gp' ? `${r.sc}점!` : g.k === 'wc' ? '잘 이었어!' : g.k === 'book' ? '잘 읽었어!' : solo && !r.note && g.k !== 'say' ? '모두 맞혔어!' : '끝까지 해냈어!'}</h2><p>${what}</p><div class="rpScore">${r.give ? `${range(3, i => STAR(28, i < r.give ? '#F5B700' : '#E8DCCB')).join('')}<b>별 ${r.give}개</b><span>한 판 완료!</span>` : '<b>오늘 별은 벌써 받았어!</b>'}</div></div></div>
+    <div class="rpCoach">${r.art ? `<div class="rpA">${r.art.slice(-8).map(w => `<span>${esc(w)}</span>`).join('')}</div>` : g.k === 'book' ? pic(BOOKS[g.n][1], 'bigp') : `<div class="rpW${g.qs.some(q => WD[q.id].sen) ? ' long' : ''}">${g.qs.map(q => `<button class="${q.miss ? 'no' : ''}" data-act="r-hear" data-id="${esc(q.id)}">${pic(WD[q.id].p)}${esc(q.id)}</button>`).join('')}</div>`}<div><b>${notes[0]}</b>${notes.slice(1).map(t => `<small>${t}</small>`).join('')}</div></div>
     <div class="nzwl"><b>다음 도장까지 ⭐ ${P.wallet} / ${rate}</b><span aria-hidden="true">${range(rate, i => `<i class="${i < P.wallet ? '' : 'no'}">${STAR(24)}</i>`).join('')}</span></div>
     ${got.length ? `<details class="nzgf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13l-2 9 4-2 3 3 3-3 4 2-2-9z" fill="#d98a1f"/><circle cx="12" cy="9" r="8" fill="#ffcd45"/><circle cx="12" cy="9" r="5.2" fill="#fff3c4"/></svg><span>${r.newFriends.length ? '새 도장을 받았어요' : '선물을 받았어요'}</span><b>보기 ›</b></summary>${got.join('')}</details>` : ''}${resultBadges(r.newBadges)}
     <div class="rpActions">${g.k === 're' && !P.retry.length || g.k === 'mem' && !memDue().length ? stB + bk : `${bk}${stB}<button data-act="again">${g.k === 'gp' ? '다시 보기' : r.note ? '더 쓰기' : g.k === 'book' ? '또 읽기' : '한 판 더'}</button>`}</div></div></div>${tabs()}`;
@@ -2943,7 +3127,7 @@ function growTitle() {
 }
 function fitHeader() { growTitle(); }
 function tabs() {
-  const now = view === 'badges' ? 'stamps' : view === 'stage' ? 'pick' : ['sheet', 'shelf', 'ask', 'libnew', 'book'].includes(view) ? 'words' : view === 'game' || view === 'reward' ? ((view === 'game' ? GR : lastReward.g).k.match(/note|gp|wn|book/) ? 'words' : 'pick') : view;
+  const now = view === 'badges' ? 'stamps' : ['stage', 'rd', 'rdl', 'wc'].includes(view) ? 'pick' : ['sheet', 'shelf', 'ask', 'libnew', 'book'].includes(view) ? 'words' : view === 'game' || view === 'reward' ? ((view === 'game' ? GR : lastReward.g).k.match(/note|gp|wn|book/) ? 'words' : 'pick') : view;
   const dot = { words: wnDue().length > 0, stamps: P.album.unread.length > 0 };
   return `<nav class="stab" aria-label="메뉴">${[['pick', '한글 놀이'], ['words', WR], ['stamps', '도감'], ['parent', '부모님'], ['off', '끄기']].map(([k, n]) =>
     `<button class="${k === 'off' ? 'off' : now === k ? 'on' : ''}" data-act="${k === 'off' ? 'off-ask' : 'tab'}" data-v="${k}" ${now === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${NAV_ART[k]}"/></svg>${n}${dot[k] && now !== k ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
@@ -3330,7 +3514,7 @@ app.addEventListener('click', e => {
     'badge-grp': () => { badgeGrp = +d.i; SFX.tap(); render(); },
     'badge-set': () => { badgeOf = d.k; go('badges'); },
     'r-hear': () => sayId(d.id),
-    again: () => { const g = lastReward.g; if (g.k === 're' && !P.retry.length || g.k === 'mem' && !memDue().length) go('pick'); else if (g.k === 'gp') { GP = { k: g.sk, step: 'view', x: [] }; go('sheet'); } else if (g.k === 'book') openBook(g.n); else startRound(g.st, g.k); },
+    again: () => { const g = lastReward.g; if (g.k === 're' && !P.retry.length || g.k === 'mem' && !memDue().length) go('pick'); else if (g.k === 'gp') { GP = { k: g.sk, step: 'view', x: [] }; go('sheet'); } else if (g.k === 'book') openBook(g.n); else if (g.k === 'rd') rdStart(g.lv); else if (g.k === 'wc') wcStart(g.two); else startRound(g.st, g.k); },
     'r-out': () => { const g = lastReward.g; if (g.k === 'wn') nbAt = 3; go(backView(g)); },
     'result-say': () => speak(lastReward.say, true),
     who: () => go('who'),
