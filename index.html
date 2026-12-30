@@ -746,6 +746,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(max-width:699px) and (orientation:portrait) and (min-height:701px){.wcc{max-height:calc(130*var(--px))}.wl,.wr{gap:calc(17*var(--px))}}
 @media(min-width:700px) and (min-height:561px){.rdl small{font-size:calc(18*var(--px))}.rdl b{font-size:calc(26*var(--px))}}
 /*</PLAY>*/
+/*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--px,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}/*<fx*/
 </style>
 </head>
 <body>
@@ -753,7 +754,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.30.08.21';
+const VERSION = 'v26.12.30.16.42';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
